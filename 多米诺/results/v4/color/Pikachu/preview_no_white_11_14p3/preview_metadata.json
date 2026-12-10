@@ -1,0 +1,167 @@
+{
+  "stage": "appearance_preview_only",
+  "formal_optimizers_run": [],
+  "colors": [
+    "Yellow",
+    "Red",
+    "Charcoal",
+    "Brown"
+  ],
+  "palette": [
+    [
+      240,
+      216,
+      105
+    ],
+    [
+      185,
+      70,
+      65
+    ],
+    [
+      35,
+      32,
+      27
+    ],
+    [
+      147,
+      116,
+      58
+    ]
+  ],
+  "pip_color": [
+    255,
+    255,
+    255
+  ],
+  "radii": {
+    "11": 0.11,
+    "14p3": 0.14285714285714285
+  },
+  "grid": [
+    40,
+    44
+  ],
+  "total_illustrative_tiles": 880,
+  "includes_white_body": false,
+  "layout": "fixed horizontal; every cell including background is covered",
+  "material_lookup": "independent nearest rendered mean-RGB templates; unlimited copies; reference radius 2/14",
+  "comparison_control": "identical body colors, digits and tile layout across both radii",
+  "no_inventory_constraints": true,
+  "purchase_sets_not_computed": true,
+  "illustrative_color_counts": {
+    "Yellow": 806,
+    "Red": 8,
+    "Charcoal": 21,
+    "Brown": 45
+  },
+  "double9_material_measurements": [
+    {
+      "color": "Yellow",
+      "rgb": [
+        240,
+        216,
+        105
+      ],
+      "radii": {
+        "11": {
+          "visible_white_pip_area_fraction": 0.35578125000000005,
+          "mean_rendered_rgb": [
+            231.8525,
+            218.03125,
+            154.329375
+          ]
+        },
+        "14p3": {
+          "visible_white_pip_area_fraction": 0.5498437500000001,
+          "mean_rendered_rgb": [
+            234.71,
+            225.64875,
+            183.699375
+          ]
+        }
+      }
+    },
+    {
+      "color": "Red",
+      "rgb": [
+        185,
+        70,
+        65
+      ],
+      "radii": {
+        "11": {
+          "visible_white_pip_area_fraction": 0.35578125000000005,
+          "mean_rendered_rgb": [
+            200.300625,
+            134.310625,
+            131.475625
+          ]
+        },
+        "14p3": {
+          "visible_white_pip_area_fraction": 0.5498437500000001,
+          "mean_rendered_rgb": [
+            213.968125,
+            170.54375,
+            168.6825
+          ]
+        }
+      }
+    },
+    {
+      "color": "Charcoal",
+      "rgb": [
+        35,
+        32,
+        27
+      ],
+      "radii": {
+        "11": {
+          "visible_white_pip_area_fraction": 0.35578125000000005,
+          "mean_rendered_rgb": [
+            114.22125,
+            112.530625,
+            109.656875
+          ]
+        },
+        "14p3": {
+          "visible_white_pip_area_fraction": 0.5498437500000001,
+          "mean_rendered_rgb": [
+            157.2875,
+            156.151875,
+            154.270625
+          ]
+        }
+      }
+    },
+    {
+      "color": "Brown",
+      "rgb": [
+        147,
+        116,
+        58
+      ],
+      "radii": {
+        "11": {
+          "visible_white_pip_area_fraction": 0.35578125000000005,
+          "mean_rendered_rgb": [
+            178.520625,
+            160.7475,
+            127.465
+          ]
+        },
+        "14p3": {
+          "visible_white_pip_area_fraction": 0.5498437500000001,
+          "mean_rendered_rgb": [
+            199.620625,
+            187.87,
+            166.04125
+          ]
+        }
+      }
+    }
+  ],
+  "near_white_target_tiles": 475,
+  "double9_on_near_white_tiles": 475,
+  "legacy_note": "14.3% matches old nominal 2/14 radius; high-resolution rasterization and thin color-preview frames differ from the old 14-pixel renderer."
+}

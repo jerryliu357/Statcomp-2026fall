@@ -1,0 +1,124 @@
+{
+  "stage": "appearance_preview_only",
+  "algorithms_run": [],
+  "radii": {
+    "14p3": 0.14285714285714285,
+    "15": 0.15
+  },
+  "source_layout": "results\\v4\\color\\Pikachu\\preview_no_white_11_14p3\\preview_layout.npz",
+  "comparison": "identical colors, digits, tile layout, frame, divider; only pip radius changes",
+  "inventory_constraints_applied": false,
+  "purchase_sets_not_computed": true,
+  "includes_white_body": false,
+  "grid": [
+    40,
+    44
+  ],
+  "tile_count": 880,
+  "materials": [
+    {
+      "color": "Yellow",
+      "rgb": [
+        240,
+        216,
+        105
+      ],
+      "radii": {
+        "14p3": {
+          "visible_white_pip_area_fraction": 0.5498437500000001,
+          "mean_double9_rgb": [
+            234.71,
+            225.64875,
+            183.699375
+          ]
+        },
+        "15": {
+          "visible_white_pip_area_fraction": 0.599765625,
+          "mean_double9_rgb": [
+            235.460625,
+            227.631875,
+            191.3609375
+          ]
+        }
+      }
+    },
+    {
+      "color": "Red",
+      "rgb": [
+        185,
+        70,
+        65
+      ],
+      "radii": {
+        "14p3": {
+          "visible_white_pip_area_fraction": 0.5498437500000001,
+          "mean_double9_rgb": [
+            213.968125,
+            170.54375,
+            168.6825
+          ]
+        },
+        "15": {
+          "visible_white_pip_area_fraction": 0.599765625,
+          "mean_double9_rgb": [
+            217.5221875,
+            179.955,
+            178.3115625
+          ]
+        }
+      }
+    },
+    {
+      "color": "Charcoal",
+      "rgb": [
+        35,
+        32,
+        27
+      ],
+      "radii": {
+        "14p3": {
+          "visible_white_pip_area_fraction": 0.5498437500000001,
+          "mean_double9_rgb": [
+            157.2875,
+            156.151875,
+            154.270625
+          ]
+        },
+        "15": {
+          "visible_white_pip_area_fraction": 0.599765625,
+          "mean_double9_rgb": [
+            168.50375,
+            167.52375,
+            165.9003125
+          ]
+        }
+      }
+    },
+    {
+      "color": "Brown",
+      "rgb": [
+        147,
+        116,
+        58
+      ],
+      "radii": {
+        "14p3": {
+          "visible_white_pip_area_fraction": 0.5498437500000001,
+          "mean_double9_rgb": [
+            199.620625,
+            187.87,
+            166.04125
+          ]
+        },
+        "15": {
+          "visible_white_pip_area_fraction": 0.599765625,
+          "mean_double9_rgb": [
+            205.0984375,
+            194.9703125,
+            176.0553125
+          ]
+        }
+      }
+    }
+  ]
+}

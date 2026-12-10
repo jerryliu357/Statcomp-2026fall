@@ -1,0 +1,46 @@
+[
+  {
+    "Trial": "Pure SA",
+    "Best_MSE": 1.7568181818181818,
+    "Wall_Time_s": 30.231699600000866,
+    "Execution": "serial_reference",
+    "Steps": 2000000,
+    "Candidates": null,
+    "Tenure": null,
+    "Rematch_Interval": 0,
+    "Improvement_vs_Pure_SA_pct": 0.0
+  },
+  {
+    "Trial": "Original Hybrid-TS",
+    "Best_MSE": 1.8363636363636364,
+    "Wall_Time_s": 46.25057239999296,
+    "Execution": "serial_reference",
+    "Steps": 150000,
+    "Candidates": 25,
+    "Tenure": 30,
+    "Rematch_Interval": 30000,
+    "Improvement_vs_Pure_SA_pct": -4.527813712807247
+  },
+  {
+    "Trial": "C_candidates40",
+    "Best_MSE": 1.830681818181818,
+    "Wall_Time_s": 163.85492469999008,
+    "Execution": "concurrent_C_and_D",
+    "Steps": 150000,
+    "Candidates": 40,
+    "Tenure": 30,
+    "Rematch_Interval": 30000,
+    "Improvement_vs_Pure_SA_pct": -4.20439844760672
+  },
+  {
+    "Trial": "D_tenure15",
+    "Best_MSE": 1.919318181818182,
+    "Wall_Time_s": 105.21072360000107,
+    "Execution": "concurrent_C_and_D",
+    "Steps": 150000,
+    "Candidates": 25,
+    "Tenure": 15,
+    "Rematch_Interval": 30000,
+    "Improvement_vs_Pure_SA_pct": -9.249676584734804
+  }
+]

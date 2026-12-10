@@ -1,0 +1,28 @@
+{
+  "trial": "D_tenure15",
+  "execution_mode": "concurrent_C_and_D",
+  "pid": 28864,
+  "started_at": "2026-12-10T16:20:51.484060+08:00",
+  "finished_at": "2026-12-10T16:22:37.985436+08:00",
+  "cached": false,
+  "measured_at": "2026-12-10T16:22:36.694600+08:00",
+  "parameters": {
+    "method": "hybrid_ts",
+    "steps": 150000,
+    "initial_seed": 42,
+    "search_seed": 99,
+    "initial_temp": 500.0,
+    "final_temp": 0.01,
+    "cooling_steps": 1000000,
+    "rematch_every": 30000,
+    "rematch_start": 0,
+    "rematch_temp": 1.0,
+    "candidates": 25,
+    "tenure": 15,
+    "record_every": 1000,
+    "log_every": 10000
+  },
+  "best_mse": 1.919318181818182,
+  "algorithm_wall_time_s": 105.21072360000107,
+  "timing_note": "Concurrent CPU contention; do not compare as serial algorithm speedup."
+}
