@@ -1,0 +1,721 @@
+{
+  "purpose": "Diagnostic only; saved benchmark solutions and code are unchanged. Fixed saved tilings, exact conditional rematching. Added-red case at K=33 explicitly relaxes the old K<=32 bound.",
+  "red_mask": "min(R-G, R-B)>0.20 on target RGB in [0,1]",
+  "red_cells": 16,
+  "total_cells": 1760,
+  "cases": [
+    {
+      "lambda": 0.0,
+      "method": "hybrid_sa",
+      "original_mse": 0.02513411365665209,
+      "original_j": 0.02513411365665209,
+      "original_sets": [
+        30,
+        0,
+        1,
+        1
+      ],
+      "original_red_region_mse": 0.01688455001331605,
+      "conditional_matches": [
+        {
+          "case": "same_capacity",
+          "capacity": [
+            30,
+            0,
+            1,
+            1
+          ],
+          "actual_sets": [
+            30,
+            0,
+            1,
+            1
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.02513411365665209,
+          "j": 0.02513411365665209,
+          "delta_j_vs_original": 0.0,
+          "red_tiles_used": 0,
+          "red_region_mse": 0.01688455001331605,
+          "red_region_delta_global_mse": 0.0,
+          "other_region_delta_global_mse": 0.0
+        },
+        {
+          "case": "add_one_red_set",
+          "capacity": [
+            30,
+            1,
+            1,
+            1
+          ],
+          "actual_sets": [
+            30,
+            1,
+            1,
+            1
+          ],
+          "within_original_32set_limit": false,
+          "mse": 0.025047411143394833,
+          "j": 0.025047411143394833,
+          "delta_j_vs_original": -8.670251325725714e-05,
+          "red_tiles_used": 9,
+          "red_region_mse": 0.008301242622904229,
+          "red_region_delta_global_mse": -7.803006718556203e-05,
+          "other_region_delta_global_mse": -8.67244607169762e-06
+        },
+        {
+          "case": "replace_one_Yellow_set_with_red",
+          "capacity": [
+            29,
+            1,
+            1,
+            1
+          ],
+          "actual_sets": [
+            29,
+            1,
+            1,
+            1
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.02531212811743071,
+          "j": 0.02531212811743071,
+          "delta_j_vs_original": 0.00017801446077862076,
+          "red_tiles_used": 9,
+          "red_region_mse": 0.008301242622904229,
+          "red_region_delta_global_mse": -7.803006718556203e-05,
+          "other_region_delta_global_mse": 0.00025604452796418206
+        },
+        {
+          "case": "replace_one_Charcoal_set_with_red",
+          "capacity": [
+            30,
+            1,
+            0,
+            1
+          ],
+          "actual_sets": [
+            30,
+            1,
+            0,
+            1
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.026489848861522638,
+          "j": 0.026489848861522638,
+          "delta_j_vs_original": 0.0013557352048705479,
+          "red_tiles_used": 16,
+          "red_region_mse": 0.008301242622904229,
+          "red_region_delta_global_mse": -7.803006718556203e-05,
+          "other_region_delta_global_mse": 0.001433765272056111
+        },
+        {
+          "case": "replace_one_Brown_set_with_red",
+          "capacity": [
+            30,
+            1,
+            1,
+            0
+          ],
+          "actual_sets": [
+            30,
+            1,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.02533718405881798,
+          "j": 0.02533718405881798,
+          "delta_j_vs_original": 0.0002030704021658905,
+          "red_tiles_used": 30,
+          "red_region_mse": 0.008469882292867902,
+          "red_region_delta_global_mse": -7.649697927680138e-05,
+          "other_region_delta_global_mse": 0.000279567381442692
+        }
+      ]
+    },
+    {
+      "lambda": 0.003,
+      "method": "baseline",
+      "original_mse": 0.02585834280117819,
+      "original_j": 0.02885834280117819,
+      "original_sets": [
+        30,
+        0,
+        1,
+        1
+      ],
+      "original_red_region_mse": 0.017234128557826175,
+      "conditional_matches": [
+        {
+          "case": "same_capacity",
+          "capacity": [
+            30,
+            0,
+            1,
+            1
+          ],
+          "actual_sets": [
+            30,
+            0,
+            1,
+            1
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.02585834280117819,
+          "j": 0.02885834280117819,
+          "delta_j_vs_original": 0.0,
+          "red_tiles_used": 0,
+          "red_region_mse": 0.017234128557826175,
+          "red_region_delta_global_mse": 0.0,
+          "other_region_delta_global_mse": 0.0
+        },
+        {
+          "case": "add_one_red_set",
+          "capacity": [
+            30,
+            1,
+            1,
+            1
+          ],
+          "actual_sets": [
+            30,
+            1,
+            1,
+            1
+          ],
+          "within_original_32set_limit": false,
+          "mse": 0.025779499535584262,
+          "j": 0.02896699953558426,
+          "delta_j_vs_original": 0.00010865673440607279,
+          "red_tiles_used": 8,
+          "red_region_mse": 0.008256836495678451,
+          "red_region_delta_global_mse": -8.161174601952475e-05,
+          "other_region_delta_global_mse": 2.768480425601962e-06
+        },
+        {
+          "case": "replace_one_Yellow_set_with_red",
+          "capacity": [
+            29,
+            1,
+            1,
+            1
+          ],
+          "actual_sets": [
+            29,
+            1,
+            1,
+            1
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.026061871456421824,
+          "j": 0.029061871456421823,
+          "delta_j_vs_original": 0.0002035286552436351,
+          "red_tiles_used": 8,
+          "red_region_mse": 0.008256836495678451,
+          "red_region_delta_global_mse": -8.161174601952475e-05,
+          "other_region_delta_global_mse": 0.0002851404012631605
+        },
+        {
+          "case": "replace_one_Charcoal_set_with_red",
+          "capacity": [
+            30,
+            1,
+            0,
+            1
+          ],
+          "actual_sets": [
+            30,
+            1,
+            0,
+            1
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.027065907076662243,
+          "j": 0.030065907076662242,
+          "delta_j_vs_original": 0.0012075642754840535,
+          "red_tiles_used": 19,
+          "red_region_mse": 0.008030038132869354,
+          "red_region_delta_global_mse": -8.367354931778929e-05,
+          "other_region_delta_global_mse": 0.0012912378248018414
+        },
+        {
+          "case": "replace_one_Brown_set_with_red",
+          "capacity": [
+            30,
+            1,
+            1,
+            0
+          ],
+          "actual_sets": [
+            30,
+            1,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.026098951481985228,
+          "j": 0.029098951481985227,
+          "delta_j_vs_original": 0.000240608680807039,
+          "red_tiles_used": 36,
+          "red_region_mse": 0.008072062503128617,
+          "red_region_delta_global_mse": -8.32915095881596e-05,
+          "other_region_delta_global_mse": 0.0003239001903952001
+        }
+      ]
+    },
+    {
+      "lambda": 0.01,
+      "method": "hybrid_sa",
+      "original_mse": 0.030789506014174906,
+      "original_j": 0.03266450601417491,
+      "original_sets": [
+        18,
+        0,
+        1,
+        0
+      ],
+      "original_red_region_mse": 0.034813974441295886,
+      "conditional_matches": [
+        {
+          "case": "same_capacity",
+          "capacity": [
+            18,
+            0,
+            1,
+            0
+          ],
+          "actual_sets": [
+            18,
+            0,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.030789506014174906,
+          "j": 0.03266450601417491,
+          "delta_j_vs_original": 0.0,
+          "red_tiles_used": 0,
+          "red_region_mse": 0.034813974441295886,
+          "red_region_delta_global_mse": 0.0,
+          "other_region_delta_global_mse": 0.0
+        },
+        {
+          "case": "add_one_red_set",
+          "capacity": [
+            18,
+            1,
+            1,
+            0
+          ],
+          "actual_sets": [
+            18,
+            1,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.030443276499652276,
+          "j": 0.03294327649965228,
+          "delta_j_vs_original": 0.0002787704854773712,
+          "red_tiles_used": 26,
+          "red_region_mse": 0.0075943879791574,
+          "red_region_delta_global_mse": -0.0002474507860194408,
+          "other_region_delta_global_mse": -9.8778728503184e-05
+        },
+        {
+          "case": "replace_one_Yellow_set_with_red",
+          "capacity": [
+            17,
+            1,
+            1,
+            0
+          ],
+          "actual_sets": [
+            17,
+            1,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.03119119426509711,
+          "j": 0.03306619426509711,
+          "delta_j_vs_original": 0.0004016882509222039,
+          "red_tiles_used": 29,
+          "red_region_mse": 0.0075943879791574,
+          "red_region_delta_global_mse": -0.0002474507860194408,
+          "other_region_delta_global_mse": 0.000649139036941649
+        },
+        {
+          "case": "replace_one_Charcoal_set_with_red",
+          "capacity": [
+            18,
+            1,
+            0,
+            0
+          ],
+          "actual_sets": [
+            18,
+            1,
+            0,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.03229609303623467,
+          "j": 0.034171093036234675,
+          "delta_j_vs_original": 0.0015065870220597674,
+          "red_tiles_used": 48,
+          "red_region_mse": 0.01159093632682307,
+          "red_region_delta_global_mse": -0.00021111852831338926,
+          "other_region_delta_global_mse": 0.001717705550373159
+        }
+      ]
+    },
+    {
+      "lambda": 0.03,
+      "method": "hybrid_sa",
+      "original_mse": 0.03410469607006811,
+      "original_j": 0.03410469607006811,
+      "original_sets": [
+        15,
+        0,
+        1,
+        0
+      ],
+      "original_red_region_mse": 0.04538790855843251,
+      "conditional_matches": [
+        {
+          "case": "same_capacity",
+          "capacity": [
+            15,
+            0,
+            1,
+            0
+          ],
+          "actual_sets": [
+            15,
+            0,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.03410469607006811,
+          "j": 0.03410469607006811,
+          "delta_j_vs_original": 0.0,
+          "red_tiles_used": 0,
+          "red_region_mse": 0.04538790855843251,
+          "red_region_delta_global_mse": 0.0,
+          "other_region_delta_global_mse": 0.0
+        },
+        {
+          "case": "add_one_red_set",
+          "capacity": [
+            15,
+            1,
+            1,
+            0
+          ],
+          "actual_sets": [
+            15,
+            1,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.033171278340276854,
+          "j": 0.035046278340276855,
+          "delta_j_vs_original": 0.0009415822702087476,
+          "red_tiles_used": 40,
+          "red_region_mse": 0.008355488449204045,
+          "red_region_delta_global_mse": -0.0003366583646293497,
+          "other_region_delta_global_mse": -0.0005967593651619022
+        },
+        {
+          "case": "replace_one_Yellow_set_with_red",
+          "capacity": [
+            14,
+            1,
+            1,
+            0
+          ],
+          "actual_sets": [
+            14,
+            1,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.03614485624318518,
+          "j": 0.03614485624318518,
+          "delta_j_vs_original": 0.0020401601731170754,
+          "red_tiles_used": 55,
+          "red_region_mse": 0.015999646985859785,
+          "red_region_delta_global_mse": -0.0002671660142961157,
+          "other_region_delta_global_mse": 0.0023073261874131945
+        },
+        {
+          "case": "replace_one_Charcoal_set_with_red",
+          "capacity": [
+            15,
+            1,
+            0,
+            0
+          ],
+          "actual_sets": [
+            15,
+            1,
+            0,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.03505032180018098,
+          "j": 0.03505032180018098,
+          "delta_j_vs_original": 0.0009456257301128715,
+          "red_tiles_used": 55,
+          "red_region_mse": 0.011589544168083023,
+          "red_region_delta_global_mse": -0.0003072578580940863,
+          "other_region_delta_global_mse": 0.001252883588206955
+        }
+      ]
+    },
+    {
+      "lambda": 0.1,
+      "method": "hybrid_ts",
+      "original_mse": 0.034224931055690175,
+      "original_j": 0.034224931055690175,
+      "original_sets": [
+        15,
+        0,
+        1,
+        0
+      ],
+      "original_red_region_mse": 0.04482738626895358,
+      "conditional_matches": [
+        {
+          "case": "same_capacity",
+          "capacity": [
+            15,
+            0,
+            1,
+            0
+          ],
+          "actual_sets": [
+            15,
+            0,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.03422255375850361,
+          "j": 0.03422255375850361,
+          "delta_j_vs_original": -2.377297186564875e-06,
+          "red_tiles_used": 0,
+          "red_region_mse": 0.04482881929638993,
+          "red_region_delta_global_mse": 1.3027522148663688e-08,
+          "other_region_delta_global_mse": -2.3903247087095096e-06
+        },
+        {
+          "case": "add_one_red_set",
+          "capacity": [
+            15,
+            1,
+            1,
+            0
+          ],
+          "actual_sets": [
+            15,
+            1,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.033269981501726865,
+          "j": 0.039519981501726864,
+          "delta_j_vs_original": 0.005295050446036689,
+          "red_tiles_used": 35,
+          "red_region_mse": 0.007770782473862979,
+          "red_region_delta_global_mse": -0.0003368782163190055,
+          "other_region_delta_global_mse": -0.0006180713376443052
+        },
+        {
+          "case": "replace_one_Yellow_set_with_red",
+          "capacity": [
+            14,
+            1,
+            1,
+            0
+          ],
+          "actual_sets": [
+            14,
+            1,
+            1,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.03625906365745435,
+          "j": 0.03625906365745435,
+          "delta_j_vs_original": 0.002034132601764174,
+          "red_tiles_used": 55,
+          "red_region_mse": 0.015208484354975635,
+          "red_region_delta_global_mse": -0.00026926274467252675,
+          "other_region_delta_global_mse": 0.0023033953464367024
+        },
+        {
+          "case": "replace_one_Charcoal_set_with_red",
+          "capacity": [
+            15,
+            1,
+            0,
+            0
+          ],
+          "actual_sets": [
+            15,
+            1,
+            0,
+            0
+          ],
+          "within_original_32set_limit": true,
+          "mse": 0.035083249750954344,
+          "j": 0.035083249750954344,
+          "delta_j_vs_original": 0.0008583186952641694,
+          "red_tiles_used": 55,
+          "red_region_mse": 0.011139216824658436,
+          "red_region_delta_global_mse": -0.0003062560858572286,
+          "other_region_delta_global_mse": 0.001164574781121398
+        }
+      ]
+    }
+  ],
+  "example_pair": {
+    "cells_rc_1based": [
+      [
+        17,
+        18
+      ],
+      [
+        18,
+        18
+      ]
+    ],
+    "target_rgb": [
+      [
+        206,
+        99,
+        76
+      ],
+      [
+        205,
+        101,
+        76
+      ]
+    ],
+    "best_by_color": [
+      {
+        "color": "Yellow",
+        "best_pair": [
+          0,
+          0
+        ],
+        "two_cell_mean_rgb_mse": 0.061891968942234254,
+        "effective_rgb": [
+          [
+            226.92,
+            204.73,
+            102.39
+          ],
+          [
+            226.46,
+            204.34,
+            102.37
+          ]
+        ]
+      },
+      {
+        "color": "Red",
+        "best_pair": [
+          2,
+          2
+        ],
+        "two_cell_mean_rgb_mse": 0.0034670243365927016,
+        "effective_rgb": [
+          [
+            186.29,
+            96.9,
+            93.02
+          ],
+          [
+            186.01,
+            96.98,
+            93.13
+          ]
+        ]
+      },
+      {
+        "color": "Charcoal",
+        "best_pair": [
+          6,
+          6
+        ],
+        "two_cell_mean_rgb_mse": 0.0465321957930852,
+        "effective_rgb": [
+          [
+            133.07,
+            131.58,
+            129.17
+          ],
+          [
+            133.27,
+            131.79,
+            129.42
+          ]
+        ]
+      },
+      {
+        "color": "Brown",
+        "best_pair": [
+          2,
+          2
+        ],
+        "two_cell_mean_rgb_mse": 0.018367714554898613,
+        "effective_rgb": [
+          [
+            156.78,
+            132.66,
+            87.58
+          ],
+          [
+            156.62,
+            132.6,
+            87.71
+          ]
+        ]
+      }
+    ],
+    "original_pair": [
+      1,
+      1
+    ],
+    "original_color": "Brown"
+  },
+  "unlimited_stock_same_tiling": {
+    "color_counts": [
+      814,
+      9,
+      18,
+      39
+    ],
+    "mse": 0.016751024519794447,
+    "implied_sets": [
+      498,
+      1,
+      3,
+      4
+    ]
+  },
+  "local_red_region_independent_cell_costs": {
+    "Yellow": 0.038974879197104066,
+    "Red": 0.006070009785774195,
+    "Charcoal": 0.038916963418767825,
+    "Brown": 0.01477054750989703
+  }
+}

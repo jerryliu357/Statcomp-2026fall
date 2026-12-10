@@ -1,0 +1,8 @@
+{
+  "completed": 25,
+  "total": 25,
+  "last_method": "hybrid_ts",
+  "last_lambda": 0.1,
+  "elapsed_this_invocation": 57.89064760005567,
+  "all_complete": true
+}

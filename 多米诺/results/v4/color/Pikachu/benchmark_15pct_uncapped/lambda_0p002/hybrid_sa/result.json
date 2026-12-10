@@ -1,0 +1,236 @@
+{
+  "mse": 0.029537216543777757,
+  "j": 0.030162216543777758,
+  "total_time": 60.00051760004135,
+  "events": [
+    {
+      "kind": "hybrid_rematch",
+      "step": 836943,
+      "start_time": 33.00009980000323,
+      "end_time": 34.032399800023995,
+      "solves": 4,
+      "before": {
+        "j": 0.03329732456753147,
+        "mse": 0.03304732456753158,
+        "sets": [
+          17,
+          0,
+          1,
+          0
+        ]
+      },
+      "assignment_mode": "capacitated_hungarian",
+      "hungarian_solves": 4,
+      "after": {
+        "j": 0.0314133194389278,
+        "mse": 0.031038319438927802,
+        "sets": [
+          18,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 960677,
+      "start_time": 39.000021400046535,
+      "end_time": 40.01438900001813,
+      "solves": 4,
+      "before": {
+        "j": 0.03176564918841276,
+        "mse": 0.031390649188412716,
+        "sets": [
+          18,
+          0,
+          1,
+          0
+        ]
+      },
+      "assignment_mode": "capacitated_hungarian",
+      "hungarian_solves": 4,
+      "after": {
+        "j": 0.030687287277872236,
+        "mse": 0.030187287277872236,
+        "sets": [
+          19,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 1040487,
+      "start_time": 45.00016900000628,
+      "end_time": 47.53008120000595,
+      "solves": 4,
+      "before": {
+        "j": 0.03083483669866454,
+        "mse": 0.03033483669866454,
+        "sets": [
+          19,
+          0,
+          1,
+          0
+        ]
+      },
+      "assignment_mode": "capacitated_hungarian",
+      "hungarian_solves": 4,
+      "after": {
+        "j": 0.03017815195715861,
+        "mse": 0.02955315195715861,
+        "sets": [
+          20,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 1086577,
+      "start_time": 51.00026550004259,
+      "end_time": 53.19914130005054,
+      "solves": 4,
+      "before": {
+        "j": 0.030202282112429646,
+        "mse": 0.029577282112429645,
+        "sets": [
+          20,
+          0,
+          1,
+          0
+        ]
+      },
+      "assignment_mode": "capacitated_hungarian",
+      "hungarian_solves": 4,
+      "after": {
+        "j": 0.03016721281102737,
+        "mse": 0.02954221281102737,
+        "sets": [
+          20,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 1150451,
+      "start_time": 57.00004000001354,
+      "end_time": 58.568792500009295,
+      "solves": 4,
+      "before": {
+        "j": 0.03017797435095649,
+        "mse": 0.02955297435095649,
+        "sets": [
+          20,
+          0,
+          1,
+          0
+        ]
+      },
+      "assignment_mode": "capacitated_hungarian",
+      "hungarian_solves": 4,
+      "after": {
+        "j": 0.030162216543777758,
+        "mse": 0.029537216543777757,
+        "sets": [
+          20,
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "steps": 1173382,
+  "config": {
+    "method": "hybrid_sa",
+    "weight": 0.002,
+    "seconds": 60.0,
+    "seed": 42,
+    "candidates": 25,
+    "tenure": 30,
+    "initial_temperature": 0.0005623118931184787,
+    "final_temperature": 5.623118931184787e-08,
+    "proposal_probabilities": [
+      0.4,
+      0.2,
+      0.1,
+      0.29,
+      0.01
+    ]
+  },
+  "initial_mse": 0.08282962525033186,
+  "initial_sets": [
+    13,
+    1,
+    1,
+    1
+  ],
+  "initial_j": 0.08282962525033186,
+  "accepted": 399680,
+  "proposals": 1173382,
+  "move_counts": {
+    "retile": 123374,
+    "swap": 231482,
+    "flip": 94143,
+    "replace": 338359,
+    "rebalance": 8449
+  },
+  "red_region_mse": 0.035498154026671815,
+  "red_region_cells": 16,
+  "identity": {
+    "version": "2.0-uncapped",
+    "method": "hybrid_sa",
+    "weight": 0.002,
+    "seconds": 60.0,
+    "seed": 42,
+    "purchase_ceiling": null,
+    "max_sets": 880,
+    "grid": [
+      40,
+      44
+    ],
+    "radius": 0.15,
+    "palette": [
+      [
+        240,
+        216,
+        105
+      ],
+      [
+        185,
+        70,
+        65
+      ],
+      [
+        35,
+        32,
+        27
+      ],
+      [
+        147,
+        116,
+        58
+      ]
+    ],
+    "image_sha256": "81788ec24a9202f94949a8ce795704b4cabaa81a8a130e9e1c6c2d1a768aeb2c",
+    "core_sha256": "72b8a8e3f7e856a3ba1c8bdf1e1c87dc58885b96d6ac20d19130682b29c71f97",
+    "renderer_sha256": "63ceea541bb265bacad6024b4d54addd14dfc80a71f85f0e29695c946f2d1148",
+    "template_sha256": "0fd6ad96c227a8459d6480f87042e2861d2e65e003f9026a23645aba037cdb42",
+    "target_sha256": "1247f749c1f5cd12d1ced15d8f4e845e8a2be1a8e3ecb1e2e1946b21ae45c60e",
+    "execution": "serial_equal_wall_clock_budget",
+    "numpy": "2.0.1",
+    "scipy": "1.14.1",
+    "python": "3.11.11"
+  },
+  "array_sha256": "8b4cbfcd6cca298eeed24ecbeb27148f772808d4702ea43fc78c25976d79f437",
+  "measured_at": "2026-12-10T19:33:47.635793+08:00"
+}

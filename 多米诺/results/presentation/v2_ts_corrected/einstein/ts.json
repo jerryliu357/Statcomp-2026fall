@@ -1,0 +1,26 @@
+{
+  "image": "einstein",
+  "method": "ts_corrected",
+  "mse": 1.937500000000073,
+  "elapsed_seconds": 311.5802505000029,
+  "validation": {
+    "permutation": true,
+    "orientations": true,
+    "adjacent": true,
+    "exact_cover": true,
+    "uncovered_cells": 0,
+    "overlapping_cells": 0,
+    "recomputed_mse": 1.9375,
+    "rendered_mse": 1.9375,
+    "mse_matches": true
+  },
+  "config": {
+    "max_steps": 500000,
+    "tenure": 30,
+    "n_candidates": 40,
+    "seed": 99
+  },
+  "change": "Update tile_map using ns1/ns2 for either re-tile direction",
+  "timing_note": "Concurrent replay for validation; not a serial speed comparison",
+  "source_sha256": "58d78148dccbf05a0c81d3ef5eb68bd8c59255cdff5f73e9e05561744f8f9202"
+}

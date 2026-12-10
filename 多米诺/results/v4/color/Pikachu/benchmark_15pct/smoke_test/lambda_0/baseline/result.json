@@ -1,0 +1,328 @@
+{
+  "mse": 0.027789179398400914,
+  "j": 0.027789179398400914,
+  "total_time": 2.1306966000120156,
+  "events": [
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 1,
+      "start_time": 0.0010488000116311014,
+      "end_time": 0.16519440000411123,
+      "capacity": [
+        13,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03936919613920318,
+      "j": 0.03936919613920318,
+      "sets": [
+        13,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 2,
+      "start_time": 0.16530029999557883,
+      "end_time": 0.32374230003915727,
+      "capacity": [
+        14,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03506406032517951,
+      "j": 0.03506406032517951,
+      "sets": [
+        14,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 3,
+      "start_time": 0.32384340005228296,
+      "end_time": 0.4815296000451781,
+      "capacity": [
+        15,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03366938949499662,
+      "j": 0.03366938949499662,
+      "sets": [
+        15,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 4,
+      "start_time": 0.4817029000259936,
+      "end_time": 0.6354786000447348,
+      "capacity": [
+        16,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03266955296595229,
+      "j": 0.03266955296595229,
+      "sets": [
+        16,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 5,
+      "start_time": 0.6355444000218995,
+      "end_time": 0.7946031000465155,
+      "capacity": [
+        17,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.031816752698690935,
+      "j": 0.031816752698690935,
+      "sets": [
+        17,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 6,
+      "start_time": 0.7946982000139542,
+      "end_time": 0.9591272000106983,
+      "capacity": [
+        18,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.031067623257998993,
+      "j": 0.031067623257998993,
+      "sets": [
+        18,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 7,
+      "start_time": 0.9592288000276312,
+      "end_time": 1.1350447000004351,
+      "capacity": [
+        19,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03038130494768479,
+      "j": 0.03038130494768479,
+      "sets": [
+        19,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 8,
+      "start_time": 1.1351125000510365,
+      "end_time": 1.3084415000048466,
+      "capacity": [
+        20,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.029755528937902346,
+      "j": 0.029755528937902346,
+      "sets": [
+        20,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 9,
+      "start_time": 1.3085359000251628,
+      "end_time": 1.4936151000438258,
+      "capacity": [
+        21,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.029203323554745055,
+      "j": 0.029203323554745055,
+      "sets": [
+        21,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 10,
+      "start_time": 1.493715200049337,
+      "end_time": 1.724992400035262,
+      "capacity": [
+        22,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.028696580446595996,
+      "j": 0.028696580446595996,
+      "sets": [
+        22,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 11,
+      "start_time": 1.7250582000124268,
+      "end_time": 1.9310928000486456,
+      "capacity": [
+        23,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.02821733768831897,
+      "j": 0.02821733768831897,
+      "sets": [
+        23,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 12,
+      "start_time": 1.931158300023526,
+      "end_time": 2.130252600007225,
+      "capacity": [
+        24,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.027789179398400914,
+      "j": 0.027789179398400914,
+      "sets": [
+        24,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "steps": 12,
+  "config": {
+    "method": "baseline",
+    "weight": 0.0,
+    "seconds": 2.0,
+    "seed": 42,
+    "candidates": 25,
+    "tenure": 30,
+    "initial_temperature": null,
+    "final_temperature": null,
+    "proposal_probabilities": [
+      0.4,
+      0.2,
+      0.1,
+      0.29,
+      0.01
+    ]
+  },
+  "initial_mse": 0.08282962525033186,
+  "initial_sets": [
+    13,
+    1,
+    1,
+    1
+  ],
+  "initial_j": 0.08282962525033186,
+  "accepted": 0,
+  "proposals": 0,
+  "move_counts": {
+    "retile": 0,
+    "swap": 0,
+    "flip": 0,
+    "replace": 0,
+    "rebalance": 0
+  },
+  "identity": {
+    "version": "1.0",
+    "method": "baseline",
+    "weight": 0.0,
+    "seconds": 2.0,
+    "seed": 42,
+    "max_sets": 32,
+    "grid": [
+      40,
+      44
+    ],
+    "radius": 0.15,
+    "palette": [
+      [
+        240,
+        216,
+        105
+      ],
+      [
+        185,
+        70,
+        65
+      ],
+      [
+        35,
+        32,
+        27
+      ],
+      [
+        147,
+        116,
+        58
+      ]
+    ],
+    "image_sha256": "81788ec24a9202f94949a8ce795704b4cabaa81a8a130e9e1c6c2d1a768aeb2c",
+    "core_sha256": "c9d2ea952ba2afc3c79099d02298df8399ffd61d7822c8dda4bf1170a9bbf0d0",
+    "renderer_sha256": "63ceea541bb265bacad6024b4d54addd14dfc80a71f85f0e29695c946f2d1148",
+    "template_sha256": "0fd6ad96c227a8459d6480f87042e2861d2e65e003f9026a23645aba037cdb42",
+    "target_sha256": "1247f749c1f5cd12d1ced15d8f4e845e8a2be1a8e3ecb1e2e1946b21ae45c60e",
+    "execution": "serial_equal_wall_clock_budget",
+    "numpy": "2.0.1",
+    "scipy": "1.14.1",
+    "python": "3.11.11"
+  },
+  "array_sha256": "9376865a182228fbeaaa54b4c06305ea40ccf811c250e445c43ec49182ad8209",
+  "measured_at": "2026-12-10T18:25:27.817002+08:00"
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "kind": "hybrid_rematch",
+    "step": 44940,
+    "start_time": 1.1000315999845043,
+    "end_time": 1.7290957999648526,
+    "solves": 4,
+    "before": {
+      "j": 0.04185271817701586,
+      "mse": 0.04122771817701576,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    "assignment_mode": "capacitated_hungarian",
+    "hungarian_solves": 4,
+    "after": {
+      "j": 0.03400722148837898,
+      "mse": 0.03275722148837898,
+      "sets": [
+        16,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "kind": "hybrid_rematch",
+    "step": 44941,
+    "start_time": 1.7294002000126056,
+    "end_time": 2.045311199966818,
+    "solves": 2,
+    "before": {
+      "j": 0.03400722148837898,
+      "mse": 0.03275722148837898,
+      "sets": [
+        16,
+        0,
+        1,
+        1
+      ]
+    },
+    "assignment_mode": "capacitated_hungarian",
+    "hungarian_solves": 2,
+    "after": {
+      "j": 0.03400722148837898,
+      "mse": 0.03275722148837898,
+      "sets": [
+        16,
+        0,
+        1,
+        1
+      ]
+    }
+  }
+]

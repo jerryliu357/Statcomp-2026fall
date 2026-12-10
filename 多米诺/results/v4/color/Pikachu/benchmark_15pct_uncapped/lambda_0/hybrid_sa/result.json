@@ -1,0 +1,236 @@
+{
+  "mse": 0.016468972513618535,
+  "j": 0.016468972513618535,
+  "total_time": 60.00033179996535,
+  "events": [
+    {
+      "kind": "hybrid_rematch",
+      "step": 1438540,
+      "start_time": 33.00004979997175,
+      "end_time": 33.00320410000859,
+      "solves": 1,
+      "before": {
+        "j": 0.018513003038190617,
+        "mse": 0.018513003038190617,
+        "sets": [
+          206,
+          1,
+          2,
+          2
+        ]
+      },
+      "assignment_mode": "unlimited_independent_slots",
+      "hungarian_solves": 0,
+      "after": {
+        "j": 0.01650048106552903,
+        "mse": 0.01650048106552903,
+        "sets": [
+          516,
+          3,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 1758490,
+      "start_time": 39.00003870000364,
+      "end_time": 39.002179500006605,
+      "solves": 1,
+      "before": {
+        "j": 0.016596396103392367,
+        "mse": 0.016596396103392367,
+        "sets": [
+          514,
+          1,
+          3,
+          3
+        ]
+      },
+      "assignment_mode": "unlimited_independent_slots",
+      "hungarian_solves": 0,
+      "after": {
+        "j": 0.0164717029880732,
+        "mse": 0.0164717029880732,
+        "sets": [
+          521,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 2068722,
+      "start_time": 45.00017129996559,
+      "end_time": 45.00245749996975,
+      "solves": 1,
+      "before": {
+        "j": 0.01650646904787464,
+        "mse": 0.01650646904787464,
+        "sets": [
+          521,
+          1,
+          3,
+          3
+        ]
+      },
+      "assignment_mode": "unlimited_independent_slots",
+      "hungarian_solves": 0,
+      "after": {
+        "j": 0.01647072347761007,
+        "mse": 0.01647072347761007,
+        "sets": [
+          523,
+          3,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 2403106,
+      "start_time": 51.000011799973436,
+      "end_time": 51.00211569998646,
+      "solves": 1,
+      "before": {
+        "j": 0.01647579428096494,
+        "mse": 0.01647579428096494,
+        "sets": [
+          524,
+          1,
+          3,
+          4
+        ]
+      },
+      "assignment_mode": "unlimited_independent_slots",
+      "hungarian_solves": 0,
+      "after": {
+        "j": 0.016469631782437148,
+        "mse": 0.016469631782437148,
+        "sets": [
+          524,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 2738770,
+      "start_time": 57.000015199999325,
+      "end_time": 57.00385280000046,
+      "solves": 1,
+      "before": {
+        "j": 0.016470259263356237,
+        "mse": 0.016470259263356237,
+        "sets": [
+          524,
+          2,
+          3,
+          4
+        ]
+      },
+      "assignment_mode": "unlimited_independent_slots",
+      "hungarian_solves": 0,
+      "after": {
+        "j": 0.016469354298008127,
+        "mse": 0.016469354298008127,
+        "sets": [
+          524,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "steps": 2908159,
+  "config": {
+    "method": "hybrid_sa",
+    "weight": 0.0,
+    "seconds": 60.0,
+    "seed": 42,
+    "candidates": 25,
+    "tenure": 30,
+    "initial_temperature": 0.0001709022739324992,
+    "final_temperature": 1.709022739324992e-08,
+    "proposal_probabilities": [
+      0.4,
+      0.2,
+      0.1,
+      0.29,
+      0.01
+    ]
+  },
+  "initial_mse": 0.08282962525033186,
+  "initial_sets": [
+    13,
+    1,
+    1,
+    1
+  ],
+  "initial_j": 0.08282962525033186,
+  "accepted": 576838,
+  "proposals": 2908159,
+  "move_counts": {
+    "retile": 301158,
+    "swap": 466471,
+    "flip": 145279,
+    "replace": 839485,
+    "rebalance": 23107
+  },
+  "red_region_mse": 0.006387405384322021,
+  "red_region_cells": 16,
+  "identity": {
+    "version": "2.0-uncapped",
+    "method": "hybrid_sa",
+    "weight": 0.0,
+    "seconds": 60.0,
+    "seed": 42,
+    "purchase_ceiling": null,
+    "max_sets": 880,
+    "grid": [
+      40,
+      44
+    ],
+    "radius": 0.15,
+    "palette": [
+      [
+        240,
+        216,
+        105
+      ],
+      [
+        185,
+        70,
+        65
+      ],
+      [
+        35,
+        32,
+        27
+      ],
+      [
+        147,
+        116,
+        58
+      ]
+    ],
+    "image_sha256": "81788ec24a9202f94949a8ce795704b4cabaa81a8a130e9e1c6c2d1a768aeb2c",
+    "core_sha256": "72b8a8e3f7e856a3ba1c8bdf1e1c87dc58885b96d6ac20d19130682b29c71f97",
+    "renderer_sha256": "63ceea541bb265bacad6024b4d54addd14dfc80a71f85f0e29695c946f2d1148",
+    "template_sha256": "0fd6ad96c227a8459d6480f87042e2861d2e65e003f9026a23645aba037cdb42",
+    "target_sha256": "1247f749c1f5cd12d1ced15d8f4e845e8a2be1a8e3ecb1e2e1946b21ae45c60e",
+    "execution": "serial_equal_wall_clock_budget",
+    "numpy": "2.0.1",
+    "scipy": "1.14.1",
+    "python": "3.11.11"
+  },
+  "array_sha256": "961097b6482fa4c546075b3dfd6a30c6b6a2c3af77f5c06bedff0cab0805e087",
+  "measured_at": "2026-12-10T19:23:42.350951+08:00"
+}

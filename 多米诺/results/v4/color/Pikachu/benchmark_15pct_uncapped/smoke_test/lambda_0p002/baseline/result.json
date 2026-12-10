@@ -1,0 +1,331 @@
+{
+  "mse": 0.027789179398400914,
+  "j": 0.029164179398400915,
+  "total_time": 2.2297266999958083,
+  "events": [
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 1,
+      "start_time": 0.001045099983457476,
+      "end_time": 0.15504380001220852,
+      "capacity": [
+        13,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03936919613920318,
+      "j": 0.03936919613920318,
+      "sets": [
+        13,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 2,
+      "start_time": 0.15510179998818785,
+      "end_time": 0.3168085999786854,
+      "capacity": [
+        14,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03506406032517951,
+      "j": 0.03518906032517951,
+      "sets": [
+        14,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 3,
+      "start_time": 0.31687919999239966,
+      "end_time": 0.4837594999698922,
+      "capacity": [
+        15,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03366938949499662,
+      "j": 0.03391938949499662,
+      "sets": [
+        15,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 4,
+      "start_time": 0.4838292999775149,
+      "end_time": 0.6468592999735847,
+      "capacity": [
+        16,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03266955296595229,
+      "j": 0.03304455296595229,
+      "sets": [
+        16,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 5,
+      "start_time": 0.6469276999705471,
+      "end_time": 0.8140536999562755,
+      "capacity": [
+        17,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.031816752698690935,
+      "j": 0.032316752698690936,
+      "sets": [
+        17,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 6,
+      "start_time": 0.8141385999624617,
+      "end_time": 0.9949990999884903,
+      "capacity": [
+        18,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.031067623257998993,
+      "j": 0.03169262325799899,
+      "sets": [
+        18,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 7,
+      "start_time": 0.9950680999900214,
+      "end_time": 1.170063300000038,
+      "capacity": [
+        19,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03038130494768479,
+      "j": 0.03113130494768479,
+      "sets": [
+        19,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 8,
+      "start_time": 1.1701351999654435,
+      "end_time": 1.347300199966412,
+      "capacity": [
+        20,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.029755528937902346,
+      "j": 0.030630528937902347,
+      "sets": [
+        20,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 9,
+      "start_time": 1.3473681999603286,
+      "end_time": 1.5558687999728136,
+      "capacity": [
+        21,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.029203323554745055,
+      "j": 0.030203323554745056,
+      "sets": [
+        21,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 10,
+      "start_time": 1.5559418000048026,
+      "end_time": 1.7600367999984883,
+      "capacity": [
+        22,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.028696580446595996,
+      "j": 0.029821580446595997,
+      "sets": [
+        22,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 11,
+      "start_time": 1.7601070000091568,
+      "end_time": 1.9790456999908201,
+      "capacity": [
+        23,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.02821733768831897,
+      "j": 0.02946733768831897,
+      "sets": [
+        23,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 12,
+      "start_time": 1.9791165000060573,
+      "end_time": 2.2294755000039004,
+      "capacity": [
+        24,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.027789179398400914,
+      "j": 0.029164179398400915,
+      "sets": [
+        24,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "steps": 12,
+  "config": {
+    "method": "baseline",
+    "weight": 0.002,
+    "seconds": 2.0,
+    "seed": 42,
+    "candidates": 25,
+    "tenure": 30,
+    "initial_temperature": null,
+    "final_temperature": null,
+    "proposal_probabilities": [
+      0.4,
+      0.2,
+      0.1,
+      0.29,
+      0.01
+    ]
+  },
+  "initial_mse": 0.08282962525033186,
+  "initial_sets": [
+    13,
+    1,
+    1,
+    1
+  ],
+  "initial_j": 0.08282962525033186,
+  "accepted": 0,
+  "proposals": 0,
+  "move_counts": {
+    "retile": 0,
+    "swap": 0,
+    "flip": 0,
+    "replace": 0,
+    "rebalance": 0
+  },
+  "red_region_mse": 0.008256836495678451,
+  "red_region_cells": 16,
+  "identity": {
+    "version": "2.0-uncapped",
+    "method": "baseline",
+    "weight": 0.002,
+    "seconds": 2.0,
+    "seed": 42,
+    "purchase_ceiling": null,
+    "max_sets": 880,
+    "grid": [
+      40,
+      44
+    ],
+    "radius": 0.15,
+    "palette": [
+      [
+        240,
+        216,
+        105
+      ],
+      [
+        185,
+        70,
+        65
+      ],
+      [
+        35,
+        32,
+        27
+      ],
+      [
+        147,
+        116,
+        58
+      ]
+    ],
+    "image_sha256": "81788ec24a9202f94949a8ce795704b4cabaa81a8a130e9e1c6c2d1a768aeb2c",
+    "core_sha256": "72b8a8e3f7e856a3ba1c8bdf1e1c87dc58885b96d6ac20d19130682b29c71f97",
+    "renderer_sha256": "63ceea541bb265bacad6024b4d54addd14dfc80a71f85f0e29695c946f2d1148",
+    "template_sha256": "0fd6ad96c227a8459d6480f87042e2861d2e65e003f9026a23645aba037cdb42",
+    "target_sha256": "1247f749c1f5cd12d1ced15d8f4e845e8a2be1a8e3ecb1e2e1946b21ae45c60e",
+    "execution": "serial_equal_wall_clock_budget",
+    "numpy": "2.0.1",
+    "scipy": "1.14.1",
+    "python": "3.11.11"
+  },
+  "array_sha256": "50b354b3676f9d2ef0fbb755dd7d76fa56d655207bf4c1d75a8271703dbc8b57",
+  "measured_at": "2026-12-10T19:19:16.988577+08:00"
+}

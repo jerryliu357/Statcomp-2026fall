@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "hybrid_rematch",
+    "step": 44884,
+    "start_time": 1.1006866999669,
+    "end_time": 2.1161844999878667,
+    "solves": 4,
+    "before": {
+      "j": 0.03019106183113777,
+      "mse": 0.029316061831137958,
+      "sets": [
+        29,
+        0,
+        1,
+        0
+      ]
+    },
+    "assignment_mode": "capacitated_hungarian",
+    "hungarian_solves": 4,
+    "after": {
+      "j": 0.02734157009478318,
+      "mse": 0.02646657009478318,
+      "sets": [
+        29,
+        0,
+        1,
+        0
+      ]
+    }
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "method": "baseline",
+  "image": "einstein",
+  "reported_mse": 2.9727272727272727,
+  "recovery_seconds": 0.005277499963995069,
+  "historical_rounded_mse": 2.9727,
+  "historical_mse_matches": true,
+  "validation": {
+    "permutation": true,
+    "orientations": true,
+    "adjacent": true,
+    "exact_cover": true,
+    "uncovered_cells": 0,
+    "overlapping_cells": 0,
+    "recomputed_mse": 2.9727272727272727,
+    "rendered_mse": 2.9727272727272727,
+    "mse_matches": true
+  },
+  "reused_from": "results\\v3\\cache\\einstein_baseline.npz"
+}

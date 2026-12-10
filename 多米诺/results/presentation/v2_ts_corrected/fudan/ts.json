@@ -1,0 +1,26 @@
+{
+  "image": "fudan",
+  "method": "ts_corrected",
+  "mse": 0.4681818181818193,
+  "elapsed_seconds": 312.0599827999831,
+  "validation": {
+    "permutation": true,
+    "orientations": true,
+    "adjacent": true,
+    "exact_cover": true,
+    "uncovered_cells": 0,
+    "overlapping_cells": 0,
+    "recomputed_mse": 0.4681818181818182,
+    "rendered_mse": 0.4681818181818182,
+    "mse_matches": true
+  },
+  "config": {
+    "max_steps": 500000,
+    "tenure": 30,
+    "n_candidates": 40,
+    "seed": 99
+  },
+  "change": "Update tile_map using ns1/ns2 for either re-tile direction",
+  "timing_note": "Concurrent replay for validation; not a serial speed comparison",
+  "source_sha256": "58d78148dccbf05a0c81d3ef5eb68bd8c59255cdff5f73e9e05561744f8f9202"
+}

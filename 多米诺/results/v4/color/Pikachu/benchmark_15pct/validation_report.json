@@ -1,0 +1,148 @@
+{
+  "formal_cases": 25,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "method": "baseline",
+      "lambda": 0.0,
+      "passed": true
+    },
+    {
+      "method": "pure_sa",
+      "lambda": 0.0,
+      "passed": true
+    },
+    {
+      "method": "pure_ts",
+      "lambda": 0.0,
+      "passed": true
+    },
+    {
+      "method": "hybrid_sa",
+      "lambda": 0.0,
+      "passed": true
+    },
+    {
+      "method": "hybrid_ts",
+      "lambda": 0.0,
+      "passed": true
+    },
+    {
+      "method": "baseline",
+      "lambda": 0.003,
+      "passed": true
+    },
+    {
+      "method": "pure_sa",
+      "lambda": 0.003,
+      "passed": true
+    },
+    {
+      "method": "pure_ts",
+      "lambda": 0.003,
+      "passed": true
+    },
+    {
+      "method": "hybrid_sa",
+      "lambda": 0.003,
+      "passed": true
+    },
+    {
+      "method": "hybrid_ts",
+      "lambda": 0.003,
+      "passed": true
+    },
+    {
+      "method": "baseline",
+      "lambda": 0.01,
+      "passed": true
+    },
+    {
+      "method": "pure_sa",
+      "lambda": 0.01,
+      "passed": true
+    },
+    {
+      "method": "pure_ts",
+      "lambda": 0.01,
+      "passed": true
+    },
+    {
+      "method": "hybrid_sa",
+      "lambda": 0.01,
+      "passed": true
+    },
+    {
+      "method": "hybrid_ts",
+      "lambda": 0.01,
+      "passed": true
+    },
+    {
+      "method": "baseline",
+      "lambda": 0.03,
+      "passed": true
+    },
+    {
+      "method": "pure_sa",
+      "lambda": 0.03,
+      "passed": true
+    },
+    {
+      "method": "pure_ts",
+      "lambda": 0.03,
+      "passed": true
+    },
+    {
+      "method": "hybrid_sa",
+      "lambda": 0.03,
+      "passed": true
+    },
+    {
+      "method": "hybrid_ts",
+      "lambda": 0.03,
+      "passed": true
+    },
+    {
+      "method": "baseline",
+      "lambda": 0.1,
+      "passed": true
+    },
+    {
+      "method": "pure_sa",
+      "lambda": 0.1,
+      "passed": true
+    },
+    {
+      "method": "pure_ts",
+      "lambda": 0.1,
+      "passed": true
+    },
+    {
+      "method": "hybrid_sa",
+      "lambda": 0.1,
+      "passed": true
+    },
+    {
+      "method": "hybrid_ts",
+      "lambda": 0.1,
+      "passed": true
+    }
+  ],
+  "checks_applied": [
+    "NPZ checksum",
+    "220-type stock maxima and 880 used tiles",
+    "16 <= sets <= 32",
+    "coverage",
+    "monotone best J and time histories",
+    "saved metrics vs objective formula",
+    "common initial MSE and stock and seed",
+    "5 rematches per hybrid, none for pure methods",
+    "nonincreasing J during rematches",
+    "event wall-clock bounds",
+    "procurement and per-type CSV consistency"
+  ],
+  "original_files_checked": 229,
+  "changed_original_files": [],
+  "nominal_seconds_per_case": 60,
+  "sum_measured_search_seconds": 1500.4896877997671
+}

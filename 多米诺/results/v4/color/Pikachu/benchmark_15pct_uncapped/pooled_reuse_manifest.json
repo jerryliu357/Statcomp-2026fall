@@ -1,0 +1,721 @@
+{
+  "total_candidates": 55,
+  "candidates": [
+    {
+      "method": "baseline",
+      "source": "uncapped",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0\\baseline",
+      "mse": 0.016888191579955497,
+      "sets": [
+        520,
+        1,
+        4,
+        4
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "uncapped",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0\\pure_sa",
+      "mse": 0.016610038052650367,
+      "sets": [
+        479,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "uncapped",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0\\pure_ts",
+      "mse": 0.01723561014141258,
+      "sets": [
+        430,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "uncapped",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0\\hybrid_sa",
+      "mse": 0.016468972513618535,
+      "sets": [
+        524,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "uncapped",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0\\hybrid_ts",
+      "mse": 0.01657426894654462,
+      "sets": [
+        525,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "uncapped",
+      "original_lambda": 0.001,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p001\\baseline",
+      "mse": 0.021581512848653513,
+      "sets": [
+        61,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "uncapped",
+      "original_lambda": 0.001,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p001\\pure_sa",
+      "mse": 0.027634635156121686,
+      "sets": [
+        24,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "uncapped",
+      "original_lambda": 0.001,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p001\\pure_ts",
+      "mse": 0.028816222493222483,
+      "sets": [
+        22,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "uncapped",
+      "original_lambda": 0.001,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p001\\hybrid_sa",
+      "mse": 0.026647275247106347,
+      "sets": [
+        25,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "uncapped",
+      "original_lambda": 0.001,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p001\\hybrid_ts",
+      "mse": 0.027553034401430067,
+      "sets": [
+        23,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "uncapped",
+      "original_lambda": 0.002,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p002\\baseline",
+      "mse": 0.0231568697387888,
+      "sets": [
+        45,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "uncapped",
+      "original_lambda": 0.002,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p002\\pure_sa",
+      "mse": 0.031783891903124965,
+      "sets": [
+        17,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "uncapped",
+      "original_lambda": 0.002,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p002\\pure_ts",
+      "mse": 0.031975550963752916,
+      "sets": [
+        17,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "uncapped",
+      "original_lambda": 0.002,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p002\\hybrid_sa",
+      "mse": 0.029537216543777757,
+      "sets": [
+        20,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "uncapped",
+      "original_lambda": 0.002,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p002\\hybrid_ts",
+      "mse": 0.030457933649218828,
+      "sets": [
+        18,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "uncapped",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p003\\baseline",
+      "mse": 0.024305091940102688,
+      "sets": [
+        37,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "uncapped",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p003\\pure_sa",
+      "mse": 0.03276930701531617,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "uncapped",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p003\\pure_ts",
+      "mse": 0.03294275279857041,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "uncapped",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p003\\hybrid_sa",
+      "mse": 0.03034084681522756,
+      "sets": [
+        18,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "uncapped",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p003\\hybrid_ts",
+      "mse": 0.03108952758767987,
+      "sets": [
+        18,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "uncapped",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p01\\baseline",
+      "mse": 0.02983975166123165,
+      "sets": [
+        20,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "uncapped",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p01\\pure_sa",
+      "mse": 0.03494965707863071,
+      "sets": [
+        15,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "uncapped",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p01\\pure_ts",
+      "mse": 0.0327403148223709,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "uncapped",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p01\\hybrid_sa",
+      "mse": 0.030793327409482506,
+      "sets": [
+        18,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "uncapped",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p01\\hybrid_ts",
+      "mse": 0.0325851950187943,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "uncapped",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p03\\baseline",
+      "mse": 0.035061749230358756,
+      "sets": [
+        15,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "uncapped",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p03\\pure_sa",
+      "mse": 0.03501029968269405,
+      "sets": [
+        15,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "uncapped",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p03\\pure_ts",
+      "mse": 0.03270693194725158,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "uncapped",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p03\\hybrid_sa",
+      "mse": 0.03463404589641723,
+      "sets": [
+        15,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "uncapped",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct_uncapped\\lambda_0p03\\hybrid_ts",
+      "mse": 0.0342039936011682,
+      "sets": [
+        15,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "previous_cap32",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\baseline",
+      "mse": 0.02585834280117819,
+      "sets": [
+        30,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\hybrid_sa",
+      "mse": 0.02513411365665209,
+      "sets": [
+        30,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\hybrid_ts",
+      "mse": 0.025215516775073627,
+      "sets": [
+        30,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\pure_sa",
+      "mse": 0.02542085814708205,
+      "sets": [
+        31,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.0,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\pure_ts",
+      "mse": 0.025422512242113816,
+      "sets": [
+        30,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "previous_cap32",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\baseline",
+      "mse": 0.02585834280117819,
+      "sets": [
+        30,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\hybrid_sa",
+      "mse": 0.030171397703197156,
+      "sets": [
+        19,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\hybrid_ts",
+      "mse": 0.031074334044914814,
+      "sets": [
+        18,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\pure_sa",
+      "mse": 0.032505950130796865,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.003,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\pure_ts",
+      "mse": 0.03194379023075613,
+      "sets": [
+        17,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "previous_cap32",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\baseline",
+      "mse": 0.02983975166123165,
+      "sets": [
+        20,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\hybrid_sa",
+      "mse": 0.030789506014174906,
+      "sets": [
+        18,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\hybrid_ts",
+      "mse": 0.03170912104572031,
+      "sets": [
+        17,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\pure_sa",
+      "mse": 0.03480978757927403,
+      "sets": [
+        15,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.01,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\pure_ts",
+      "mse": 0.0327403148223709,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "previous_cap32",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\baseline",
+      "mse": 0.035061749230358756,
+      "sets": [
+        15,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\hybrid_sa",
+      "mse": 0.03410469607006811,
+      "sets": [
+        15,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\hybrid_ts",
+      "mse": 0.03252404372773688,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\pure_sa",
+      "mse": 0.034983146919634174,
+      "sets": [
+        15,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.03,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\pure_ts",
+      "mse": 0.03270693194725158,
+      "sets": [
+        16,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "baseline",
+      "source": "previous_cap32",
+      "original_lambda": 0.1,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p1\\baseline",
+      "mse": 0.035061749230358756,
+      "sets": [
+        15,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "hybrid_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.1,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p1\\hybrid_sa",
+      "mse": 0.034926986091753855,
+      "sets": [
+        15,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "method": "hybrid_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.1,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p1\\hybrid_ts",
+      "mse": 0.034224931055690175,
+      "sets": [
+        15,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "pure_sa",
+      "source": "previous_cap32",
+      "original_lambda": 0.1,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p1\\pure_sa",
+      "mse": 0.03570016963299907,
+      "sets": [
+        15,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "method": "pure_ts",
+      "source": "previous_cap32",
+      "original_lambda": 0.1,
+      "folder": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p1\\pure_ts",
+      "mse": 0.03556966106152504,
+      "sets": [
+        15,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "interpretation": "Stored layouts re-scored at each lambda; not new optimizer runs, not a timing comparison or a global optimality certificate."
+}

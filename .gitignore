@@ -26,5 +26,8 @@ Desktop.ini
 cache/
 *.log
 
+# Notebook runtime state, connection files, and temporary sockets
+notebook_runtime/
+
 # Local scratch script
 /tmp_check.py

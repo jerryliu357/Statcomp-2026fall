@@ -1,0 +1,182 @@
+[
+  {
+    "method": "baseline",
+    "weight": 0.0,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\baseline",
+    "array_sha256": "50c5eae286541e86f1cb4118e76ba2e32707838ea65e9522e71626ac267f6747",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "pure_sa",
+    "weight": 0.0,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\pure_sa",
+    "array_sha256": "7cfff19277d7f68c39377b9829a815519a9daab74e434c15938d13e6431908db",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "pure_ts",
+    "weight": 0.0,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\pure_ts",
+    "array_sha256": "26ca81060c1a2047c88e874d03c6596728c3c7fdbf67375836ca3e5557e2a94f",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "hybrid_sa",
+    "weight": 0.0,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\hybrid_sa",
+    "array_sha256": "f49175c54c5ffe4a62cf3edd3986ca694af8c15cd34263343f8d580674905a34",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "hybrid_ts",
+    "weight": 0.0,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0\\hybrid_ts",
+    "array_sha256": "dd8d78f88d0b68079c0ea3636cfd66478f371b650ae44ed74dd542d47cbe0ffd",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "baseline",
+    "weight": 0.003,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\baseline",
+    "array_sha256": "f3ad8e90c5ce5403ea5ebe379b78cccf0e13b5df10ea576f55b04868a1c5df52",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "pure_sa",
+    "weight": 0.003,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\pure_sa",
+    "array_sha256": "65fe2772417b06a231e1763e78806eeab36ac2dd1499cee1334a60206613d4a8",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "pure_ts",
+    "weight": 0.003,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\pure_ts",
+    "array_sha256": "59998b84192346b755fb81f727d617326b8930bba8264f4b264a1cdc70faaa57",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "hybrid_sa",
+    "weight": 0.003,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\hybrid_sa",
+    "array_sha256": "19c5a8574556f6bf291a09f641c5e50a416d22e290cedb15bcd972e9f0958138",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "hybrid_ts",
+    "weight": 0.003,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p003\\hybrid_ts",
+    "array_sha256": "314cfa55af14ad544d325513fa86f5ca62f1a934360c310fbc4a1298e79abb41",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "baseline",
+    "weight": 0.01,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\baseline",
+    "array_sha256": "b95cadd01a123587f84a9c1c1e45601e369e973588c9faf645d4d2febdc33c5a",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "pure_sa",
+    "weight": 0.01,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\pure_sa",
+    "array_sha256": "178a96fb71adb8ea5f6009ddff9b564fc0779704daed9a80a5d0bb4ecea6cf02",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "pure_ts",
+    "weight": 0.01,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\pure_ts",
+    "array_sha256": "ef8a216a93c3a5e94b9373e45b63134206802cc773a7470d2eedc0f76e93016c",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "hybrid_sa",
+    "weight": 0.01,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\hybrid_sa",
+    "array_sha256": "b2424de3976e43d253baeb67e263c4fec669919d360782c67340db3d609f94bf",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "hybrid_ts",
+    "weight": 0.01,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p01\\hybrid_ts",
+    "array_sha256": "70757d9e255242203f9e9531735fd9dcf5125450c2a592a247815f45d81352a9",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "baseline",
+    "weight": 0.03,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\baseline",
+    "array_sha256": "3a5d670b4ea4cb7cf44faba9b150ef1b5cca6e6d46cd6649e99957966edef849",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "pure_sa",
+    "weight": 0.03,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\pure_sa",
+    "array_sha256": "6e268093d96288db32c64a9233470b1403160fcf6ddb8f3373d9b98385042ef3",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "pure_ts",
+    "weight": 0.03,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\pure_ts",
+    "array_sha256": "a09d9dc64f01ba617130712cc431a3792f42cdf3ae694fbda2da2f9f680f9522",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "hybrid_sa",
+    "weight": 0.03,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\hybrid_sa",
+    "array_sha256": "cb90fe8b83b0850906ab2440d6247b04134b081bf9b19e7d5c89d9ed966cb272",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  },
+  {
+    "method": "hybrid_ts",
+    "weight": 0.03,
+    "source": "D:\\Desktop\\\u6570\u5b66\\\u7edf\u8ba1\u8ba1\u7b97\\Pre_new\\\u591a\u7c73\u8bfa\\results\\v4\\color\\Pikachu\\benchmark_15pct\\lambda_0p03\\hybrid_ts",
+    "array_sha256": "33c143581eb232630520b0cda85c81a56d7b33c8d7acf18a3d7010b8b5edd21d",
+    "role": "reference_solution_only",
+    "valid_under_uncapped_model": true,
+    "search_condition": "previous purchase ceiling 32; not an uncapped trajectory"
+  }
+]

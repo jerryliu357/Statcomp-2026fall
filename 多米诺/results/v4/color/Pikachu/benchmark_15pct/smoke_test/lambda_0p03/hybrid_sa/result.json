@@ -1,0 +1,142 @@
+{
+  "mse": 0.0356981103274927,
+  "j": 0.0356981103274927,
+  "total_time": 2.0390029000118375,
+  "events": [
+    {
+      "kind": "hybrid_rematch",
+      "step": 44620,
+      "start_time": 1.1000355000142008,
+      "end_time": 1.7406406999798492,
+      "solves": 4,
+      "before": {
+        "j": 0.047329629849370294,
+        "mse": 0.047329629849369254,
+        "sets": [
+          15,
+          0,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "j": 0.0356981103274927,
+        "mse": 0.0356981103274927,
+        "sets": [
+          15,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "hybrid_rematch",
+      "step": 44621,
+      "start_time": 1.7411135000293143,
+      "end_time": 2.0383026000345126,
+      "solves": 2,
+      "before": {
+        "j": 0.0356981103274927,
+        "mse": 0.0356981103274927,
+        "sets": [
+          15,
+          0,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "j": 0.0356981103274927,
+        "mse": 0.0356981103274927,
+        "sets": [
+          15,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "steps": 44621,
+  "config": {
+    "method": "hybrid_sa",
+    "weight": 0.03,
+    "seconds": 2.0,
+    "seed": 42,
+    "candidates": 25,
+    "tenure": 30,
+    "initial_temperature": 0.008359370918459872,
+    "final_temperature": 8.359370918459873e-07,
+    "proposal_probabilities": [
+      0.4,
+      0.2,
+      0.1,
+      0.29,
+      0.01
+    ]
+  },
+  "initial_mse": 0.08282962525033186,
+  "initial_sets": [
+    13,
+    1,
+    1,
+    1
+  ],
+  "initial_j": 0.08282962525033186,
+  "accepted": 24260,
+  "proposals": 44621,
+  "move_counts": {
+    "retile": 5056,
+    "swap": 9005,
+    "flip": 3604,
+    "replace": 12680,
+    "rebalance": 330
+  },
+  "identity": {
+    "version": "1.0",
+    "method": "hybrid_sa",
+    "weight": 0.03,
+    "seconds": 2.0,
+    "seed": 42,
+    "max_sets": 32,
+    "grid": [
+      40,
+      44
+    ],
+    "radius": 0.15,
+    "palette": [
+      [
+        240,
+        216,
+        105
+      ],
+      [
+        185,
+        70,
+        65
+      ],
+      [
+        35,
+        32,
+        27
+      ],
+      [
+        147,
+        116,
+        58
+      ]
+    ],
+    "image_sha256": "81788ec24a9202f94949a8ce795704b4cabaa81a8a130e9e1c6c2d1a768aeb2c",
+    "core_sha256": "c9d2ea952ba2afc3c79099d02298df8399ffd61d7822c8dda4bf1170a9bbf0d0",
+    "renderer_sha256": "63ceea541bb265bacad6024b4d54addd14dfc80a71f85f0e29695c946f2d1148",
+    "template_sha256": "0fd6ad96c227a8459d6480f87042e2861d2e65e003f9026a23645aba037cdb42",
+    "target_sha256": "1247f749c1f5cd12d1ced15d8f4e845e8a2be1a8e3ecb1e2e1946b21ae45c60e",
+    "execution": "serial_equal_wall_clock_budget",
+    "numpy": "2.0.1",
+    "scipy": "1.14.1",
+    "python": "3.11.11"
+  },
+  "array_sha256": "94957a14be72cd3e462b135749f692c86a3b59e2374f70fd8d159f5f2851d2f8",
+  "measured_at": "2026-12-10T18:26:09.428570+08:00"
+}

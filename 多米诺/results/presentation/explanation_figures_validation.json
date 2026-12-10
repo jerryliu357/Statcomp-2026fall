@@ -1,0 +1,13 @@
+{
+  "tilings": "Both 4x6 boards are exact covers with 12 dominoes.",
+  "moves": "Each before/after board is an exact cover; physical domino pairs are preserved.",
+  "exports": [
+    "tiling_structure_schematic",
+    "flip_swap_retile_schematic",
+    "hybrid_search_flowchart"
+  ],
+  "formats": [
+    "png",
+    "svg"
+  ]
+}

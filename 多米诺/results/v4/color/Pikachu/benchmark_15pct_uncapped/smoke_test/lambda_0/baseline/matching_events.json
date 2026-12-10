@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "unlimited_fixed_tiling_assignment",
+    "step": 1,
+    "start_time": 0.0011680999887175858,
+    "end_time": 0.0034579000202938914,
+    "solves": 1,
+    "hungarian_solves": 0,
+    "mse": 0.016888191579955497,
+    "j": 0.016888191579955497,
+    "sets": [
+      520,
+      1,
+      4,
+      4
+    ]
+  }
+]

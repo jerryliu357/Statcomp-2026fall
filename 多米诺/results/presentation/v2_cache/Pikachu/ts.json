@@ -1,0 +1,19 @@
+{
+  "method": "ts",
+  "image": "Pikachu",
+  "reported_mse": 1.3159090909090803,
+  "recovery_seconds": 298.17950580001343,
+  "historical_rounded_mse": 1.3159,
+  "historical_mse_matches": true,
+  "validation": {
+    "permutation": true,
+    "orientations": true,
+    "adjacent": true,
+    "exact_cover": false,
+    "uncovered_cells": 95,
+    "overlapping_cells": 95,
+    "recomputed_mse": 1.315909090909091,
+    "rendered_mse": 3.0113636363636362,
+    "mse_matches": true
+  }
+}

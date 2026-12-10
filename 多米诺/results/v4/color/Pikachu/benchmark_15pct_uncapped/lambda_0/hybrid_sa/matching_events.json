@@ -1,0 +1,147 @@
+[
+  {
+    "kind": "hybrid_rematch",
+    "step": 1438540,
+    "start_time": 33.00004979997175,
+    "end_time": 33.00320410000859,
+    "solves": 1,
+    "before": {
+      "j": 0.018513003038190617,
+      "mse": 0.018513003038190617,
+      "sets": [
+        206,
+        1,
+        2,
+        2
+      ]
+    },
+    "assignment_mode": "unlimited_independent_slots",
+    "hungarian_solves": 0,
+    "after": {
+      "j": 0.01650048106552903,
+      "mse": 0.01650048106552903,
+      "sets": [
+        516,
+        3,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "kind": "hybrid_rematch",
+    "step": 1758490,
+    "start_time": 39.00003870000364,
+    "end_time": 39.002179500006605,
+    "solves": 1,
+    "before": {
+      "j": 0.016596396103392367,
+      "mse": 0.016596396103392367,
+      "sets": [
+        514,
+        1,
+        3,
+        3
+      ]
+    },
+    "assignment_mode": "unlimited_independent_slots",
+    "hungarian_solves": 0,
+    "after": {
+      "j": 0.0164717029880732,
+      "mse": 0.0164717029880732,
+      "sets": [
+        521,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "kind": "hybrid_rematch",
+    "step": 2068722,
+    "start_time": 45.00017129996559,
+    "end_time": 45.00245749996975,
+    "solves": 1,
+    "before": {
+      "j": 0.01650646904787464,
+      "mse": 0.01650646904787464,
+      "sets": [
+        521,
+        1,
+        3,
+        3
+      ]
+    },
+    "assignment_mode": "unlimited_independent_slots",
+    "hungarian_solves": 0,
+    "after": {
+      "j": 0.01647072347761007,
+      "mse": 0.01647072347761007,
+      "sets": [
+        523,
+        3,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "kind": "hybrid_rematch",
+    "step": 2403106,
+    "start_time": 51.000011799973436,
+    "end_time": 51.00211569998646,
+    "solves": 1,
+    "before": {
+      "j": 0.01647579428096494,
+      "mse": 0.01647579428096494,
+      "sets": [
+        524,
+        1,
+        3,
+        4
+      ]
+    },
+    "assignment_mode": "unlimited_independent_slots",
+    "hungarian_solves": 0,
+    "after": {
+      "j": 0.016469631782437148,
+      "mse": 0.016469631782437148,
+      "sets": [
+        524,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "kind": "hybrid_rematch",
+    "step": 2738770,
+    "start_time": 57.000015199999325,
+    "end_time": 57.00385280000046,
+    "solves": 1,
+    "before": {
+      "j": 0.016470259263356237,
+      "mse": 0.016470259263356237,
+      "sets": [
+        524,
+        2,
+        3,
+        4
+      ]
+    },
+    "assignment_mode": "unlimited_independent_slots",
+    "hungarian_solves": 0,
+    "after": {
+      "j": 0.016469354298008127,
+      "mse": 0.016469354298008127,
+      "sets": [
+        524,
+        2,
+        3,
+        4
+      ]
+    }
+  }
+]

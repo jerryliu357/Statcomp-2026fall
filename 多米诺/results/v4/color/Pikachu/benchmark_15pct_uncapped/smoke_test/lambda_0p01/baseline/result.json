@@ -1,0 +1,311 @@
+{
+  "mse": 0.029755528937902346,
+  "j": 0.034130528937902346,
+  "total_time": 2.0125351999886334,
+  "events": [
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 1,
+      "start_time": 0.0012694999459199607,
+      "end_time": 0.1809720999444835,
+      "capacity": [
+        13,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03936919613920318,
+      "j": 0.03936919613920318,
+      "sets": [
+        13,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 2,
+      "start_time": 0.18105969997122884,
+      "end_time": 0.3518871999694966,
+      "capacity": [
+        14,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03506406032517951,
+      "j": 0.03568906032517951,
+      "sets": [
+        14,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 3,
+      "start_time": 0.35196069994708523,
+      "end_time": 0.5066389999701641,
+      "capacity": [
+        15,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03366938949499662,
+      "j": 0.03491938949499662,
+      "sets": [
+        15,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 4,
+      "start_time": 0.5067066999617964,
+      "end_time": 0.6629177999566309,
+      "capacity": [
+        16,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03266955296595229,
+      "j": 0.03454455296595229,
+      "sets": [
+        16,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 5,
+      "start_time": 0.6629862999543548,
+      "end_time": 0.8378567999461666,
+      "capacity": [
+        17,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.031816752698690935,
+      "j": 0.03431675269869094,
+      "sets": [
+        17,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 6,
+      "start_time": 0.8379270999575965,
+      "end_time": 1.0123694999492727,
+      "capacity": [
+        18,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.031067623257998993,
+      "j": 0.034192623257998996,
+      "sets": [
+        18,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 7,
+      "start_time": 1.0124413999728858,
+      "end_time": 1.1888751999940723,
+      "capacity": [
+        19,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.03038130494768479,
+      "j": 0.03413130494768479,
+      "sets": [
+        19,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 8,
+      "start_time": 1.188944800000172,
+      "end_time": 1.378939799964428,
+      "capacity": [
+        20,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.029755528937902346,
+      "j": 0.034130528937902346,
+      "sets": [
+        20,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 9,
+      "start_time": 1.3790154999587685,
+      "end_time": 1.5893685999908485,
+      "capacity": [
+        21,
+        1,
+        1,
+        1
+      ],
+      "mse": 0.029203323554745055,
+      "j": 0.034203323554745056,
+      "sets": [
+        21,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 10,
+      "start_time": 1.5894425999722444,
+      "end_time": 1.7905912999995053,
+      "capacity": [
+        19,
+        2,
+        1,
+        1
+      ],
+      "mse": 0.03037441879990295,
+      "j": 0.034749418799902954,
+      "sets": [
+        19,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "fixed_tiling_assignment",
+      "step": 11,
+      "start_time": 1.790664799977094,
+      "end_time": 2.0122413999633864,
+      "capacity": [
+        19,
+        1,
+        2,
+        1
+      ],
+      "mse": 0.030340819550989,
+      "j": 0.034715819550989,
+      "sets": [
+        19,
+        1,
+        2,
+        1
+      ]
+    }
+  ],
+  "steps": 11,
+  "config": {
+    "method": "baseline",
+    "weight": 0.01,
+    "seconds": 2.0,
+    "seed": 42,
+    "candidates": 25,
+    "tenure": 30,
+    "initial_temperature": null,
+    "final_temperature": null,
+    "proposal_probabilities": [
+      0.4,
+      0.2,
+      0.1,
+      0.29,
+      0.01
+    ]
+  },
+  "initial_mse": 0.08282962525033186,
+  "initial_sets": [
+    13,
+    1,
+    1,
+    1
+  ],
+  "initial_j": 0.08282962525033186,
+  "accepted": 0,
+  "proposals": 0,
+  "move_counts": {
+    "retile": 0,
+    "swap": 0,
+    "flip": 0,
+    "replace": 0,
+    "rebalance": 0
+  },
+  "red_region_mse": 0.008256836495678451,
+  "red_region_cells": 16,
+  "identity": {
+    "version": "2.0-uncapped",
+    "method": "baseline",
+    "weight": 0.01,
+    "seconds": 2.0,
+    "seed": 42,
+    "purchase_ceiling": null,
+    "max_sets": 880,
+    "grid": [
+      40,
+      44
+    ],
+    "radius": 0.15,
+    "palette": [
+      [
+        240,
+        216,
+        105
+      ],
+      [
+        185,
+        70,
+        65
+      ],
+      [
+        35,
+        32,
+        27
+      ],
+      [
+        147,
+        116,
+        58
+      ]
+    ],
+    "image_sha256": "81788ec24a9202f94949a8ce795704b4cabaa81a8a130e9e1c6c2d1a768aeb2c",
+    "core_sha256": "72b8a8e3f7e856a3ba1c8bdf1e1c87dc58885b96d6ac20d19130682b29c71f97",
+    "renderer_sha256": "63ceea541bb265bacad6024b4d54addd14dfc80a71f85f0e29695c946f2d1148",
+    "template_sha256": "0fd6ad96c227a8459d6480f87042e2861d2e65e003f9026a23645aba037cdb42",
+    "target_sha256": "1247f749c1f5cd12d1ced15d8f4e845e8a2be1a8e3ecb1e2e1946b21ae45c60e",
+    "execution": "serial_equal_wall_clock_budget",
+    "numpy": "2.0.1",
+    "scipy": "1.14.1",
+    "python": "3.11.11"
+  },
+  "array_sha256": "eab45e3a0b4dc65830c95608472982decda7f7256502918f8d950c0e4106c7a6",
+  "measured_at": "2026-12-10T19:19:40.555762+08:00"
+}

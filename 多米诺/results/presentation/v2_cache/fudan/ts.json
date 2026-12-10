@@ -1,0 +1,19 @@
+{
+  "method": "ts",
+  "image": "fudan",
+  "reported_mse": 0.5397727272727332,
+  "recovery_seconds": 299.8097970999661,
+  "historical_rounded_mse": 0.5398,
+  "historical_mse_matches": true,
+  "validation": {
+    "permutation": true,
+    "orientations": true,
+    "adjacent": true,
+    "exact_cover": false,
+    "uncovered_cells": 88,
+    "overlapping_cells": 88,
+    "recomputed_mse": 0.5397727272727273,
+    "rendered_mse": 1.8011363636363635,
+    "mse_matches": true
+  }
+}

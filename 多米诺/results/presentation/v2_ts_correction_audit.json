@@ -1,0 +1,50 @@
+[
+  {
+    "image": "fudan",
+    "legacy": {
+      "permutation": true,
+      "orientations": true,
+      "adjacent": true,
+      "exact_cover": false,
+      "uncovered_cells": 88,
+      "overlapping_cells": 88,
+      "recomputed_mse": 0.5397727272727273,
+      "rendered_mse": 1.8011363636363635,
+      "mse_matches": true
+    },
+    "legacy_reported_mse": 0.5397727272727332,
+    "corrected_mse": 0.4681818181818193
+  },
+  {
+    "image": "einstein",
+    "legacy": {
+      "permutation": true,
+      "orientations": true,
+      "adjacent": true,
+      "exact_cover": false,
+      "uncovered_cells": 97,
+      "overlapping_cells": 97,
+      "recomputed_mse": 2.1073863636363637,
+      "rendered_mse": 3.880113636363636,
+      "mse_matches": true
+    },
+    "legacy_reported_mse": 2.1073863636364525,
+    "corrected_mse": 1.937500000000073
+  },
+  {
+    "image": "Pikachu",
+    "legacy": {
+      "permutation": true,
+      "orientations": true,
+      "adjacent": true,
+      "exact_cover": false,
+      "uncovered_cells": 95,
+      "overlapping_cells": 95,
+      "recomputed_mse": 1.315909090909091,
+      "rendered_mse": 3.0113636363636362,
+      "mse_matches": true
+    },
+    "legacy_reported_mse": 1.3159090909090803,
+    "corrected_mse": 1.1761363636363287
+  }
+]

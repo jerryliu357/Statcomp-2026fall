@@ -1,0 +1,16 @@
+{
+  "old_files_checked": 1244,
+  "changed_existing_files": [
+    "code/prepare_progress_figures.py",
+    "results/v2/convergence_einstein_fixed.png",
+    "results/v2/convergence_fudan_fixed.png",
+    "results/v2/convergence_Pikachu_fixed.png",
+    "results/v4/color/Pikachu/benchmark_15pct_uncapped/face_comparison_best_by_lambda.png"
+  ],
+  "old_algorithms_unchanged": true,
+  "executed_cells": 40,
+  "embedded_images": 35,
+  "tables": 4,
+  "readme_links_checked": 15,
+  "errors": []
+}

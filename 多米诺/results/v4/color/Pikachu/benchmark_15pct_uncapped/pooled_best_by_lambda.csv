@@ -1,0 +1,7 @@
+﻿Evaluation_Lambda,Method,Source,Original_Run_Lambda,RGB_MSE,Total_Sets,Rescored_J,Yellow_Sets,Red_Sets,Charcoal_Sets,Brown_Sets,Red_Tiles_Used,Red_Region_MSE,Solution_Folder
+0.0,Hybrid-SA,uncapped,0.0,0.016468972513618535,533,0.016468972513618535,524,2,3,4,9,0.006387405384322021,D:\Desktop\数学\统计计算\Pre_new\多米诺\results\v4\color\Pikachu\benchmark_15pct_uncapped\lambda_0\hybrid_sa
+0.001,Fixed tiling + exact,uncapped,0.001,0.021581512848653513,64,0.024581512848653512,61,1,1,1,8,0.008256836495678451,D:\Desktop\数学\统计计算\Pre_new\多米诺\results\v4\color\Pikachu\benchmark_15pct_uncapped\lambda_0p001\baseline
+0.002,Fixed tiling + exact,uncapped,0.002,0.0231568697387888,47,0.0270318697387888,45,0,1,1,0,0.017234128557826175,D:\Desktop\数学\统计计算\Pre_new\多米诺\results\v4\color\Pikachu\benchmark_15pct_uncapped\lambda_0p002\baseline
+0.003,Hybrid-SA,previous_cap32,0.0,0.02513411365665209,32,0.02813411365665209,30,0,1,1,0,0.016884550013316055,D:\Desktop\数学\统计计算\Pre_new\多米诺\results\v4\color\Pikachu\benchmark_15pct\lambda_0\hybrid_sa
+0.01,Hybrid-SA,uncapped,0.002,0.029537216543777757,21,0.03266221654377776,20,0,1,0,0,0.035498154026671815,D:\Desktop\数学\统计计算\Pre_new\多米诺\results\v4\color\Pikachu\benchmark_15pct_uncapped\lambda_0p002\hybrid_sa
+0.03,Hybrid-SA,previous_cap32,0.03,0.03410469607006811,16,0.03410469607006811,15,0,1,0,0,0.04538790855843252,D:\Desktop\数学\统计计算\Pre_new\多米诺\results\v4\color\Pikachu\benchmark_15pct\lambda_0p03\hybrid_sa
