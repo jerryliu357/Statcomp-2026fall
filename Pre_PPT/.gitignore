@@ -1,0 +1,12 @@
+# Local XeLaTeX and slide preview files
+/tmp/
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.xdv
+*.synctex.gz
+*.fls
+*.fdb_latexmk
