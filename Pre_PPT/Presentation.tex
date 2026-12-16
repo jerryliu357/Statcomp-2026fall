@@ -190,71 +190,174 @@
 
 % 08--12   建模
 \startchapter{2}{问题建模与初步求解}
-% 初始牌位按行编号。这里展示前六行、每行的前四个牌位。
+% 09   数字取自爱因斯坦的量化目标，略去中间若干行和列。
 \slide{first2}{图像预处理与分位数量化}{
- \imageat{20}{43}{25}{40}{einstein.jpg}
- \nextarrow{36}{43}{44}
- \graypanel{66}{43}{39}{einstein}{1}
- \nextarrow{89}{43}{98}
- \foreach \row in {0,...,5}{
-  \foreach \col in {0,...,3}{
-   \pgfmathtruncatemacro{\slotid}{22*\row+\col+1}
-   \def\shade{BG}\def\linecol{Light}\def\labelcol{Muted}
-   \ifnum\slotid=1\def\shade{Blue!12}\def\linecol{Blue}\def\labelcol{Blue}\fi
-   \ifnum\slotid=23\def\shade{Amber!17}\def\linecol{Amber}\def\labelcol{Warm}\fi
-   \filldraw[fill=\shade,draw=\linecol,line width=.45pt,rounded corners=.5mm]
-     (101.5+12.8*\col,23.8+6.4*\row) rectangle ++(12.35,5.95);
-   \ct{107.675+12.8*\col}{26.775+6.4*\row}{\sz{8}\bfseries\color{\labelcol}\slotid}}}
- \ct{20}{66.8}{\sm{原始照片}}
- \ct{66}{66.8}{\sm{$40\times44$ 的量化目标}}
- \ct{127}{66.8}{\sm{初始全横铺（左上角局部）}}
- \putat{7}{76.8}{\sz{10}按亮度从低到高分成十组，每组 \emphc{176 格}，正好匹配 16 套牌里每种点数的出现次数。}
+ \putat{7}{23.3}{\sz{10.5}16 套 Double-9 共 \emphc{880 张骨牌}，每张恰好用一次，铺满 $40\times44$ 个格子。}
+ \imageat{22}{47.3}{25}{37}{einstein.jpg}
+ \nextarrow{38}{47.3}{46}
+ \graypanel{68}{47.3}{37.5}{einstein}{1}
+ \nextarrow{91}{47.3}{99}
+ \begin{scope}[shift={(106,30.15)}]
+ \foreach [count=\r from 0] \row in {
+    {2,3,2,2,-1,6,6,6},{2,3,2,2,-1,6,6,6},{2,3,2,3,-1,6,6,6},
+    {-2,-2,-2,-2,-3,-2,-2,-2},{1,1,0,1,-1,0,0,0},{0,1,0,0,-1,1,0,0},{0,1,0,0,-1,1,0,0}}{
+  \foreach [count=\c from 0] \val in \row {
+   \ifnum\val<0
+    \ct{5*\c+2.5}{4.9*\r+2.45}{\sz{8}\color{Muted}\ifnum\val=-1$\cdots$\else\ifnum\val=-2$\vdots$\else$\ddots$\fi\fi}
+   \else
+    \pgfmathtruncatemacro{\shade}{round(100*(9-\val)/9)}
+    \fill[black!\shade] (5*\c,4.9*\r) rectangle ++(4.85,4.75);
+    \ct{5*\c+2.43}{4.9*\r+2.38}{\sz{8}\bfseries\ifnum\val<5\color{white}\else\color{Ink}\fi\val}
+   \fi}}
+ \end{scope}
+ \ct{22}{69.1}{\sm{原始照片}}
+ \ct{68}{69.1}{\sm{转灰度、缩放并量化}}
+ \ct{126}{69.1}{\sm{各格的目标点数 $G$}}
+ \ruleat{7}{73.1}{153}
+ \putat{7}{78.1}{\sz{9.5}按亮度从暗到亮分成 10 组，每组 \emphc{176 格}，依次赋值 0 到 9，再放回原来的位置。}
 }
-\slide{notation}{模型设定与符号说明}{
- \putat{7}{23.5}{\subh{一个牌位由相邻两格组成}}
- \ct{36}{30.7}{\sz{9.5}$G_p=2 \qquad G_q=6$}
- \tile{24}{34.4}{12}{Bone}{2}{5}
- \ct{30}{49.2}{\sm{$p$}}\ct{42}{49.2}{\sm{$q$}}
- \putat{7}{55.4}{\sz{9.5}\bfseries 重铺时保留原编号}
- \foreach \xx/\yy/\ww/\hh/\lab/\clr/\fillcol in {
-   10/59.5/17.8/8.65/1/Blue/Blue!12,10/68.65/17.8/8.65/23/Warm/Amber!17,
-   44/59.5/8.65/17.8/1/Blue/Blue!12,53.15/59.5/8.65/17.8/23/Warm/Amber!17}{
-  \filldraw[draw=\clr,fill=\fillcol,rounded corners=.6mm,line width=.6pt]
-   (\xx,\yy) rectangle ++(\ww,\hh);
-  \ct{\xx+.5*\ww}{\yy+.5*\hh}{\sz{10}\bfseries\color{\clr}\lab}}
- \nextarrow{31}{68.4}{41}
- \putat{69}{23.5}{\subh{一个解由三部分组成}}
- \ruleat{69}{27.8}{153}
- \putat{69}{32.5}{\emphc{密铺结构 $\mathcal T$}}
- \txt{69}{36}{84}{\sm{初始时逐行从左到右编号，每行 22 个牌位。重铺时只更新所涉及牌位的坐标 $(p_i,q_i)$。}}
- \putat{69}{50.4}{\emphc{骨牌排列 $\pi$}}
- \txt{69}{54}{84}{\sm{第 $i$ 个牌位放第 $\pi_i$ 张牌，每张只用一次。若 $\pi_1=353$，就把第 353 张牌放在 1 号牌位。}}
- \putat{69}{68.2}{\emphc{两端朝向 $o_i$}}
- \putat{69}{75.2}{\sm{$o_i\in\{0,1\}$ 决定哪端放在 $p_i$，哪端放在 $q_i$。}}
+% 10   区分格子坐标、牌位编号和骨牌编号。下方以一组假设的目标点数为例。
+\slide{notation}{密铺结构与骨牌表示}{
+ \begin{scope}[shift={(0,2.6)},yscale=.875]
+ \putat{7}{23}{\subh{密铺结构 $\mathcal T$}\quad\captext{相邻两格组成一个牌位}}
+ \putat{84}{23}{\subh{骨牌排列与朝向}}\rt{153}{23}{\sz{9}\color{Teal}$\pi=(\pi_1,\ldots,\pi_{880})\in S_{880}$}
+ \putat{7}{29.8}{\sm{初始全横铺，每行 22 个牌位，逐行从左到右编号。}}
+ \putat{84}{29.8}{\sm{按牌型依次编号，同一牌型的 16 张牌各有编号。}}
+ \foreach \r/\lo in {0/1,1/23,3/859}{
+   \foreach \c/\add in {0/0,1/1,2/2,4/21}{
+    \pgfmathtruncatemacro{\v}{\lo+\add}
+    \def\edge{Light}\def\paper{BG}\def\ink{Ink}
+    \ifnum\v=1 \def\edge{Blue}\def\paper{Blue!12}\def\ink{Blue}\fi
+    \ifnum\v=23 \def\edge{Amber}\def\paper{Amber!17}\def\ink{Warm}\fi
+    \filldraw[fill=\paper,draw=\edge,line width=.5pt,rounded corners=.45mm]
+        (8+13.7*\c,34+5.4*\r) rectangle ++(12.9,5);
+    \ct{14.45+13.7*\c}{36.5+5.4*\r}{\sz{8.5}\bfseries\color{\ink}\v}}
+   \ct{55.55}{36.5+5.4*\r}{\sm{$\cdots$}}}
+ \foreach \c in {0,1,2,4}{\ct{14.45+13.7*\c}{47.3}{\sz{7.5}$\vdots$}}
+ \ct{55.55}{47.3}{\sz{7.5}$\ddots$}
+ \putat{84}{36.2}{\captext{骨牌编号}}
+ \rt{153}{36.2}{\captext{两端点数}}
+ \ruleat{84}{39}{153}
+ \foreach \yy/\num/\typ in {42.4/1--16/{0,0},48/17--32/{0,1},53.6/353--368/{2,5},59.2/865--880/{9,9}}{
+   \putat{84}{\yy}{\sz{8.5}\ifdim\yy pt=53.6pt\color{Teal}\bfseries\fi\num}
+   \rt{153}{\yy}{\sz{8.5}\ifdim\yy pt=53.6pt\color{Teal}\fi$(\typ)$}}
+ \ruleat{7}{58.5}{76}
+ \putat{7}{62.3}{\sz{8.5}\bfseries 第 $i$ 号牌位示例}
+ \ct{49}{62.3}{\captext{左格}}\ct{68}{62.3}{\captext{右格}}
+ \putat{7}{67.8}{\sm{格子坐标}}\ct{49}{67.8}{$p_i$}\ct{68}{67.8}{$q_i$}
+ \putat{7}{73.4}{\sm{目标点数（固定）}}\ct{49}{73.4}{\sm{$G_{p_i}=2$}}\ct{68}{73.4}{\sm{$G_{q_i}=6$}}
+ \putat{7}{79}{\sm{\emphc{实际点数（随排布变）}}}\ct{49}{79}{\sm{\color{Teal}$d_{p_i}=2$}}\ct{68}{79}{\sm{\color{Teal}$d_{q_i}=5$}}
+ \ruleat{84}{62.3}{153}
+ \putat{84}{66.7}{\sm{$\pi_i$ 表示第 $i$ 号牌位放哪张牌，每张只用一次。}}
+ \putat{84}{72}{\sm{$o_i\in\{0,1\}$ 决定哪一端放在 $p_i$。}}
+ \putat{101}{78.4}{\sm{$\pi_i=353,\ o_i=0$，左 2 右 5。}}
+ \end{scope}
+ \tile{84}{68.25}{5.9}{Bone}{2}{5}
+ \ruleat{7}{75.6}{153}
+ \putat{7}{79.6}{\sz{10.5}\bfseries\color{Teal}因此，每个解都由密铺结构 $\boldsymbol{\mathcal T}$、骨牌排列 $\boldsymbol{\pi}$ 和两端朝向 $\boldsymbol{o}$ 共同表示。}
 }
+% 11   同色边框标记同一张骨牌。最右侧的编号只表示牌位。
+\newcommand{\movetile}[6]{%
+ \tile{#1}{#2}{#3}{Bone}{#4}{#5}
+ \draw[#6,line width=.95pt,rounded corners=.55mm] (#1,#2) rectangle ++(2*#3,#3);}
+\newcommand{\movevertical}[6]{%
+ \begin{scope}[shift={(#1,#2)},x=#3mm,y=-#3mm]
+ \filldraw[fill=Bone,draw=#6,line width=.95pt,rounded corners=.55mm] (0,0) rectangle (1,2);
+ \draw[white!45!Bone,line width=.48pt] (.14,1)--(.86,1);
+ \pips{#4}\begin{scope}[shift={(0,1)}]\pips{#5}\end{scope}
+ \end{scope}}
 \slide{moves}{三种局部调整方式}{
- \ct{107}{49}{\includegraphics[trim=293 60 60 53,clip,width=84mm,height=59mm,keepaspectratio]{flip_swap_retile_schematic.png}}
- \putat{8}{29}{\subh{翻转两端}\quad\emphc{Flip}}
- \putat{8}{36}{\sm{牌留在原位，两端调换。}}
- \putat{8}{48}{\subh{交换骨牌}\quad\emphc{Swap}}
- \putat{8}{55}{\sm{两张牌换位，重新选择朝向。}}
- \putat{8}{67}{\subh{局部重铺}\quad\emphc{Re-tile}}
- \putat{8}{74}{\sm{同一个 $2\times2$ 方块里，横竖互换。}}
+ \putat{7}{22.4}{\sz{9.5}\bfseries 操作与变量变化}
+ \ct{70}{22.4}{\captext{调整前}}\ct{97}{22.4}{\captext{调整后}}
+ \putat{112}{22.4}{\sz{9.5}\bfseries 牌位编号与坐标}
+ \ruleat{7}{26.1}{153}
+ \putat{7}{30.8}{\sz{10}\bfseries 翻转两端\quad\emphc{Flip}}
+ \putat{7}{37.3}{\sz{10}$o_i'=1-o_i$}
+ \movetile{62.5}{30.2}{7.5}{2}{5}{Teal}\nextarrow{80}{34}{87}
+ \movetile{89.5}{30.2}{7.5}{5}{2}{Teal}
+ \putat{112}{31.3}{\sm{牌位和骨牌都不动，}}
+ \putat{112}{37.1}{\sm{只调换两端的点数。}}
+ \ruleat{7}{41.9}{153}
+ \putat{7}{47.1}{\sz{10}\bfseries 交换骨牌\quad\emphc{Swap}}
+ \putat{7}{53.8}{\sz{10}$(\pi_i',\pi_j')=(\pi_j,\pi_i)$}
+ \movetile{63}{44}{7}{2}{5}{Teal}\movetile{63}{51.8}{7}{1}{4}{Amber}
+ \nextarrow{80}{51.4}{87}
+ \movetile{90}{44}{7}{1}{4}{Amber}\movetile{90}{51.8}{7}{5}{2}{Teal}
+ \putat{112}{47.9}{\sm{两个牌位保持原样，}}
+ \putat{112}{53.7}{\sm{换牌后选更好的朝向。}}
+ \ruleat{7}{60.7}{153}
+ \putat{7}{65.6}{\sz{10}\bfseries 局部重铺\quad\emphc{Re-tile}}
+ \putat{7}{72}{\sz{9.5}$\mathcal T\to\mathcal T'$，在横铺和竖铺间切换。}
+ \putat{7}{78.2}{\sm{在 8 种放法中选误差最小的一种。}}
+ \movetile{63}{64.6}{7}{2}{5}{Teal}\movetile{63}{72.4}{7}{1}{4}{Amber}
+ \nextarrow{80}{72}{87}
+ \movevertical{89.6}{65}{7}{2}{5}{Teal}\movevertical{97.4}{65}{7}{4}{1}{Amber}
+ \putat{112}{65.2}{\sm{保留编号，更新坐标。}}
+ \foreach \xx/\yy/\ww/\hh/\lab/\clr/\paper in {
+   112/68.7/12.5/5.8/1/Blue/Blue!12,112/74.95/12.5/5.8/23/Warm/Amber!17,
+   137/68.7/6/12.05/1/Blue/Blue!12,143.5/68.7/6/12.05/23/Warm/Amber!17}{
+  \filldraw[draw=\clr,fill=\paper,rounded corners=.5mm,line width=.5pt] (\xx,\yy) rectangle ++(\ww,\hh);
+  \ct{\xx+.5*\ww}{\yy+.5*\hh}{\sz{8}\bfseries\color{\clr}\lab}}
+ \nextarrow{127}{74.7}{134.5}
 }
+\newcommand{\searchgoal}{\ensuremath{\min_{\mathcal T,\pi,o} f(\mathcal T,\pi,o)}}
+\newcommand{\fixedgoal}{\ensuremath{\min_{\pi,o} f(\mathcal T,\pi,o)}}
 \slide{loss}{目标函数与优化问题}{
- \putat{7}{24}{\subh{用均方误差衡量每一格的点数偏差}\qquad\captext{Mean Squared Error，MSE}}
- \ct{80}{37}{\sz{14}$\displaystyle \min_{\mathcal T,\,\pi,\,o}\quad\mathrm{MSE}=\frac{1}{1760}\sum_{p=1}^{1760}\bigl(d_p(\mathcal T,\pi,o)-G_p\bigr)^2$}
- \ct{80}{48.5}{\captext{$G_p$ 是目标点数，$d_p$ 是实际放在这一格的点数。}}
- \ruleat{7}{54}{153}
- \putat{7}{62}{\subh{例如，目标是 $(2,6)$}}
- \tile{57}{57}{10}{Bone}{2}{5}\putat{81}{62}{\sm{正放}}\rt{153}{62}{$(2-2)^2+(5-6)^2=\mathbf{1}$}
+ \putat{7}{23.2}{\subh{用均方误差衡量每一格的点数偏差}}
+ \rt{153}{23.2}{\captext{Mean Squared Error，MSE}}
+ \ct{80}{35.3}{\sz{12.5}$\displaystyle
+ f(\mathcal T,\pi,o)=\frac{1}{1760}\sum_{p\in\Omega}\bigl(d_p(\mathcal T,\pi,o)-G_p\bigr)^2
+ \qquad\color{Teal}\min_{\mathcal T,\pi,o}f(\mathcal T,\pi,o)$}
+ \ct{80}{45.4}{\sz{9}$\Omega$ 包含全图 1,760 个格子。对每一格 $p$，$G_p$ 是目标点数，$d_p$ 是骨牌上的实际点数。}
+ \ct{80}{51.3}{\sz{9}每张牌恰好使用一次，覆盖相邻两格。每个格子也恰好被覆盖一次。}
+ \ruleat{7}{55.2}{153}
+ \putat{7}{62}{\sz{10.5}\bfseries 目标是 $(2,6)$}
+ \tile{55}{57}{10}{Bone}{2}{5}\putat{80}{62}{\sm{正放}}\rt{153}{62}{$(2-2)^2+(5-6)^2=\mathbf{1}$}
  \putat{7}{75}{\sm{同一张牌的两种朝向}}
- \tile{57}{70}{10}{Bone}{5}{2}\putat{81}{75}{\sm{反放}}\rt{153}{75}{$(5-2)^2+(2-6)^2=\mathbf{25}$}
+ \tile{55}{70}{10}{Bone}{5}{2}\putat{80}{75}{\sm{反放}}\rt{153}{75}{$(5-2)^2+(2-6)^2=\mathbf{25}$}
 }
-% 13--14   两种求解方案
+% 13--15   先生成候选解，再决定是否接受。固定横铺的精确分配仅作基准。
+\slide{candidate}{邻域构造与候选解生成}{
+ \putat{7}{23.8}{\sz{10.5}模拟退火每步只试一次局部调整，三种操作的抽取概率各为 \emphc{$1/3$}。}
+ \ct{30}{33.7}{\sz{10}\bfseries 随机选操作}
+ \nextarrow{49}{33.7}{58}
+ \ct{80}{33.7}{\sz{10}\bfseries 随机选操作对象}
+ \nextarrow{102}{33.7}{111}
+ \ct{133}{33.7}{\sz{10}\bfseries 得到一个候选解}
+ \foreach \x/\t in {7/操作,40/随机选择的对象,86/在选定位置考察的方案}{
+  \putat{\x}{43.2}{\sz{9.5}\bfseries\t}}
+ \ruleat{7}{46.6}{153}
+ \foreach \yy/\lab/\n/\which/\how in {
+   51.5/翻转 Flip/1/从 880 个牌位中选 1 个/调换两端,
+   61/交换 Swap/4/从 880 个牌位中选 2 个/交换后比较 $2\times2$ 种朝向组合,
+   70.5/重铺 Re-tile/8/随机选一个 $2\times2$ 区域/比较 2 种配牌与 4 种朝向组合}{
+   \putat{7}{\yy}{\sz{9.5}\bfseries\lab}
+   \putat{40}{\yy}{\sz{9}\which}
+   \putat{86}{\yy}{\sz{9}\how}\rt{153}{\yy}{\sz{9}\emphc{\n{} 种}}}
+ \ruleat{7}{56.25}{153}\ruleat{7}{65.75}{153}
+ \putat{7}{78.7}{\sz{9}\color{Teal}\bfseries 交换和重铺都选误差最小的方案。重铺时若方块内没有两张完整的牌，就跳过这一步。}
+}
+\slide{sa}{模拟退火算法}{
+ \putat{7}{23.5}{\subh{模拟退火}\quad\captext{Simulated Annealing，SA}}
+ \rt{153}{23.5}{\sz{10.5}\color{Teal}\searchgoal}
+ \putat{7}{31.2}{\sz{9.5}从全横铺开始，随机分配骨牌和朝向。}
+ \putat{7}{37.4}{\sz{9.5}用 $\Delta=f(\text{候选解})-f(\text{当前解})$ 判断是否接受。}
+ \putat{7}{46.1}{\sz{9.5}\emphc{$\Delta\leq0$}\qquad 直接接受。}
+ \putat{7}{53.4}{\sz{9.5}\emphc{$\Delta>0$}\qquad 以 $e^{-\Delta/T}$ 的概率接受。}
+ \txt{7}{59.9}{77}{\sz{9.5}温度 $T$ 逐步降低。前期能尝试更多排布，后期更倾向保留已有的好位置。}
+ \ct{119}{32}{\sz{9}\bfseries 误差增加 $0.01$ 时的接受概率}
+ \foreach \temp/\rate/\amount/\yy in {0.1/90.5/90.5/42,0.01/36.8/36.8/52,0.002/0.7/0.7/62}{
+   \rt{102}{\yy}{\sm{$T=\temp$}}
+   \fill[BG] (104,\yy-2.25) rectangle (141,\yy+2.25);
+   \fill[Teal] (104,\yy-2.25) rectangle ({104+.37*\amount},\yy+2.25);
+   \rt{153}{\yy}{\sz{8.5}\rate\%}}
+ \putat{7}{74.2}{\sz{9.5}\emphc{每次从当前解继续搜索，另存历史最优解。200 万步结束后，输出误差最低的排布。}}
+ \refline{\href{https://doi.org/10.1126/science.220.4598.671}{S. Kirkpatrick, C. D. Gelatt Jr. \& M. P. Vecchi (1983). Optimization by simulated annealing. Science, 220, 671--680.}}
+}
 \slide{assignment}{固定密铺下的精确分配}{
  \putat{7}{23.3}{\subh{匈牙利算法}\quad\captext{Hungarian Algorithm}}
- \txt{7}{28.5}{146}{\sz{10}1955 年，Kuhn 提出了求解指派问题的匈牙利算法。给定密铺结构后，它能为每张骨牌分配一个牌位，使总误差最小。}
+ \rt{153}{23.3}{\sz{10.5}\color{Teal}\fixedgoal}
+ \txt{7}{28.5}{146}{\sz{10}1955 年，Kuhn 提出了求解指派问题的匈牙利算法。给定密铺结构 $\mathcal T$ 后，它能为每张骨牌分配一个牌位，使总误差最小。}
  \putat{7}{43.8}{\sz{10}\bfseries 两张骨牌与两个牌位的代价矩阵}
  \foreach \x/\lab in {21/可用骨牌,44/牌位 1 目标,63/牌位 2 目标}{\ct{\x}{50}{\sz{8.5}\color{Muted}\lab}}
  \ct{21}{55}{\sz{8}\color{Muted}两端点数}
@@ -270,23 +373,7 @@
  \putat{7}{74.1}{\sz{10}\bfseries\color{Teal}我们把全部横铺时的最优分配作为基准解（Baseline）。}
  \refline{\href{https://doi.org/10.1002/nav.3800020109}{H. W. Kuhn (1955). The Hungarian method for the assignment problem. Naval Research Logistics Quarterly, 2, 83--97.}}
 }
-\slide{sa}{模拟退火算法}{
- \putat{7}{24}{\subh{模拟退火}\quad\captext{Simulated Annealing，SA}}
- \txt{7}{31}{70}{从随机排布开始，每次尝试一种局部调整。记误差的变化为 $\Delta$。}
- \putat{7}{48}{\emphc{误差下降或持平}\quad 直接接受。}
- \putat{7}{58}{\emphc{误差上升}\quad 以 $e^{-\Delta/T}$ 的概率接受。}
- \txt{7}{66}{70}{\sm{温度 $T$ 逐步降低，搜索也从大胆尝试转向保留已有的好位置。}}
- \ct{117}{25}{\captext{假设误差增加 $\Delta=0.01$}}
- \foreach \temp/\rate/\amount/\yy in {0.1/90.5/90.5/37,0.01/36.8/36.8/49,0.002/0.7/0.7/61}{
-   \rt{98}{\yy}{\sm{$T=\temp$}}
-   \fill[BG] (101,\yy-2.25) rectangle (139,\yy+2.25);
-   \fill[Teal] (101,\yy-2.25) rectangle ({101+.38*\amount},\yy+2.25);
-   \rt{153}{\yy}{\sm{\rate\%}}
- }
- \ct{120}{70}{\captext{接受概率随温度下降而降低}}
- \refline{\href{https://doi.org/10.1126/science.220.4598.671}{S. Kirkpatrick, C. D. Gelatt Jr. \& M. P. Vecchi (1983). Optimization by simulated annealing. Science, 220, 671--680.}}
-}
-% 15--17   左侧为原图、目标和两种点数解，右侧仅渲染模拟退火的同一解
+% 16--18   左侧为原图、目标和两种点数解，右侧仅渲染模拟退火的同一解
 \newcommand{\casepage}[6]{%
  \slide{result#1}{初步求解结果\partno{#3/3}}{
   \putat{7}{22}{\sz{11}\bfseries\color{Teal}#2}
@@ -309,11 +396,11 @@
 \casepage{einstein}{爱因斯坦}{2}{einstein.jpg}{2.9727}{1.7568}
 \casepage{Pikachu}{皮卡丘}{3}{Pikachu.png}{1.5989}{1.1159}
 
-% 18--22   邻域搜索与排列编码
+% 19--23   邻域搜索与排列编码
 \startchapter{3}{启发式算法比较与混合优化}
 \slide{first3}{局部搜索（Local Search）}{
  \putat{7}{23.3}{\subh{多起点局部搜索（LS）}}
- \putat{7}{30.4}{\sm{记当前解为 $\theta=(\mathcal T,\pi,o)$，$f(\theta)$ 为点数 MSE。}}
+ \putat{7}{30.5}{\sz{9.5}\color{Teal}\searchgoal\quad \color{Ink}$\theta=(\mathcal T,\pi,o)$}
  \putat{7}{37.7}{\sm{依次尝试翻转、交换和重铺，得到候选解 $\theta'$。}}
  \ct{43}{49.6}{\sz{10.5}$\displaystyle
  \theta^{(t+1)}=\begin{cases}
@@ -336,8 +423,9 @@
  \ct{120}{78}{\sz{9.5}\color{Green}\bfseries 第 2 次最优，MSE 为 0.8750}
 }
 \slide{tabu}{禁忌搜索（Tabu Search）}{
- \putat{7}{23.7}{\sz{10}禁忌搜索（TS）暂时锁住刚动过的牌位。若能刷新历史最低误差 $f_t^*$，就允许破禁。}
- \putat{7}{31.4}{\captext{从候选集 $\mathcal C_t$ 中筛出允许的移动，再选择误差最小的候选解。}}
+ \putat{7}{23.7}{\sz{9.5}禁忌搜索（TS）暂时锁住刚动过的牌位，刷新最优纪录可破禁。}
+ \rt{153}{23.7}{\sz{10.5}\color{Teal}\searchgoal}
+ \putat{7}{31.4}{\captext{从候选集 $\mathcal C_t$ 中筛出允许的移动，再选择误差最小的候选解。$f_t^*$ 表示历史最低误差。}}
  \ct{80}{41.7}{\sz{10.7}$\displaystyle
  \mathcal A_t=\{\theta'\in\mathcal C_t:\,S(\theta')\cap T_t=\varnothing\ \text{或}\ f(\theta')<f_t^*\},
  \qquad \theta^{(t+1)}\in\arg\min_{\theta'\in\mathcal A_t}f(\theta')$}
@@ -350,24 +438,39 @@
    \putat{130}{\yy}{\sm{\ifdim\yy pt=80pt\color{Teal}\bfseries\fi\note}}}
 }
 \slide{genetic}{遗传算法（Genetic Algorithm）\partno{1/2}}{
- \putat{7}{22.7}{\sz{10}遗传算法（GA）把 880 张骨牌按牌位顺序写成一条染色体，用 MSE 评价每种排列。}
- \ct{80}{31.7}{\sz{11.5}$\displaystyle \pi=(\pi_1,\ldots,\pi_{880})\in S_{880},\qquad f(\pi)=\frac{1}{1760}\sum_{j=1}^{880} C_{\pi_j,j}$}
- \ct{80}{40.1}{\captext{$C_{ij}$ 是第 $i$ 张牌放在第 $j$ 个牌位时，两种朝向中较小的平方误差和。}}
- \ruleat{7}{44.2}{153}
- \putat{7}{49.7}{\sz{9.5}\bfseries A 到 H 代表八张骨牌，字母所在的列表示牌位。}
- \foreach \yy/\lab in {56/牌位,62.8/父代一,69.5/父代二,77.8/子代}{\putat{7}{\yy}{\sm{\lab}}}
- \foreach \j in {1,...,8}{\ct{19+8.2*\j}{56}{\sz{8.5}\color{Muted}\j}}
- \ruleat{7}{59.2}{88}
+ \putat{7}{22.9}{\sz{9.5}遗传算法（GA）固定横铺，染色体 $\pi$ 按牌位顺序记录 880 张牌的编号。}
+ \rt{153}{22.9}{\sz{10.5}\color{Teal}\fixedgoal}
+ \putat{7}{29.2}{\sz{9.5}评价每个排列时，逐张比较两种朝向，自动选出误差较小的朝向 $o_i$。}
+ \ruleat{7}{33}{153}
+ \ct{40}{38.2}{\sz{9.5}\bfseries 随机生成 100 个排列，计算各自的 $f$}
+ \draw[Teal,line width=.6pt] (40,41)--(40,43.2);
+ \foreach \xx in {19.5,55.4}{
+   \draw[Teal,line width=.6pt,-{Stealth[length=1.6mm]}] (40,43.2)--(\xx,43.2)--(\xx,46.3);}
+ \ct{19.5}{50}{\sz{9}\emphc{精英保留}}
+ \ct{19.5}{56.3}{\sm{原样保留}}
+ \ct{19.5}{61.5}{\sm{最好的 10 个}}
+ \ct{55.4}{50}{\sz{9}\emphc{生成 90 个子代}}
+ \ct{55.4}{55.7}{\sm{等概率抽取两个亲本}}
+ \ct{55.4}{61.2}{\sm{交叉 80\%，变异 20\%}}
+ \draw[Teal,line width=.6pt] (19.5,65)--(19.5,67.2)--(55.4,67.2)--(55.4,65);
+ \draw[Teal,line width=.6pt,-{Stealth[length=1.6mm]}] (40,67.2)--(40,70.2);
+ \ct{40}{73.8}{\sz{9.5}\bfseries 合并为新一代，重新计算 $f$}
+ \ct{40}{79.5}{\sm{\emphc{迭代 500 代，保留全程最优排列}}}
+ \draw[Grid,line width=.45pt] (77,36.6)--(77,80.2);
+ \putat{82}{38.2}{\sz{9.5}\bfseries 顺序交叉\quad\captext{A 到 H 代表八张骨牌}}
+ \foreach \yy/\lab in {45/牌位,51/父代一,57/父代二,63.7/子代}{\putat{82}{\yy}{\sm{\lab}}}
+ \foreach \j in {1,...,8}{\ct{91.4+7.35*\j}{45}{\sz{8.5}\color{Muted}\j}}
+ \ruleat{82}{48}{153}
  \foreach[count=\j] \v in {A,B,C,D,E,F,G,H}{
-  \ct{19+8.2*\j}{62.8}{\bfseries\ifnum\j>2\ifnum\j<6\color{Teal}\fi\fi\v}}
+    \ct{91.4+7.35*\j}{51}{\bfseries\color{Muted}\ifnum\j>2\ifnum\j<6\color{Teal}\fi\fi\v}}
  \foreach[count=\j] \v in {H,E,A,G,C,B,F,D}{
-  \ct{19+8.2*\j}{69.5}{\bfseries\color{Warm}\v}}
+    \ct{91.4+7.35*\j}{57}{\bfseries\color{Warm}\ifnum\j=2\color{Muted}\fi\ifnum\j=5\color{Muted}\fi\ifnum\j=8\color{Muted}\fi\v}}
+ \ruleat{82}{60}{153}
  \foreach[count=\j] \v in {H,A,C,D,E,G,B,F}{
-  \ct{19+8.2*\j}{77.8}{\bfseries\color{Warm}\ifnum\j>2\ifnum\j<6\color{Teal}\fi\fi\v}}
- \ruleat{7}{73.5}{88}
- \txt{94}{54.7}{59}{\sm{\emphc{顺序交叉}\quad 保留 C、D、E，按父代二的顺序填入其余牌。}}
- \putat{94}{68.6}{\sm{\emphc{交换变异}\quad 随机交换两张牌。}}
- \putat{94}{77.8}{\sm{\emphc{精英保留}\quad 每代保留前 10\%。}}
+    \ct{91.4+7.35*\j}{63.7}{\bfseries\color{Warm}\ifnum\j>2\ifnum\j<6\color{Teal}\fi\fi\v}}
+ \putat{82}{69.9}{\sm{保留父代一的\emphc{ C、D、E}，再按父代二的顺序}}
+ \putat{82}{75}{\sm{填入\textcolor{Warm}{\textbf{ H、A、G、B、F}}。}}
+ \putat{82}{80.2}{\sm{\textbf{交换变异}\quad 随机选两张牌交换位置。}}
 }
 % 反例采用两张牌。子代只继承父代一的 A 与父代二的 B，故意展示两个格子的冲突。
 \slide{ga-tiling}{遗传算法（Genetic Algorithm）\partno{2/2}}{
@@ -393,12 +496,12 @@
  \putat{137}{40}{\sz{8.5}\color{Coral}\bfseries 重叠}
  \draw[Coral,line width=.5pt] (110,51)--(106,51);
  \rt{105}{51}{\sz{8.5}\color{Coral}\bfseries 空洞}
- \ct{80}{62.4}{\sz{9.5}两张骨牌各用了一次，右上格却有两张牌覆盖，左下格空着。}
- \ct{80}{70.2}{\sz{9.5}若让密铺结构也参与交叉，就要专门设计交叉规则，或修复子代的重叠和空洞。}
- \conclusion{固定横铺后，只对骨牌排列做顺序交叉和交换变异，子代就能合法铺满网格。}
+ \putat{7}{62.1}{\sz{9.5}\emphc{覆盖冲突}\quad 直接拼合后，右上格同时被 A 和 B 覆盖，左下格空着。}
+ \putat{7}{69.6}{\sz{9.5}\emphc{配牌依赖铺法}\quad 密铺 $\mathcal T$ 改变后，同一牌位可能覆盖不同的格子，原排列 $\pi$ 就可能不再合适。}
+ \ruleat{7}{74}{153}
+ \conclusion{统一横铺后，同一牌位始终对应同一对格子，交叉后仍能完整覆盖全图。}
 }
-
-% 23--25   参数、对照与收敛
+% 24--26   参数、对照与收敛
 \slide{settings}{实验设置与算法参数}{
  \putat{7}{24}{三张图都采用相同的量化规则、16 套库存和点数 MSE。}
  \foreach \x/\v in {7/方法,43/密铺结构,76/主要参数}{\putat{\x}{34}{\bfseries\v}}
@@ -470,36 +573,51 @@
  \putat{141.5}{67.15}{\color{Blue}\sz{8}\bfseries 0.4000}
  \ct{80}{80}{\sz{9.2}禁忌搜索在 \textbf{55.53\%} 处达到本次最低误差，\emphc{模拟退火后期继续下降，最终误差更低。}}
 }
-% 26--27   从校徽基准解截取第 19--22 行，第 13--16 列，行列从 1 开始。
-% 各行两张牌。子代按第 21 页所示交叉规则生成，各牌位再取朝向较优者。
+% 27--29   复旦校徽对照、八张牌的交叉示例与评价开销。
+\slide{ga-baseline}{遗传算法的局限性分析\partno{1/3}}{
+ \ct{44}{22.6}{\sz{10.5}\bfseries 固定横铺的精确分配}
+ \ct{116}{22.6}{\sz{10.5}\bfseries 固定横铺的遗传算法}
+ \graypanel{44}{46.7}{45.6}{verified_fudan}{1}
+ \graypanel{116}{46.7}{45.6}{verified_fudan}{5}
+ \ct{44}{71.3}{\sz{10.5}\bfseries\color{Teal}匈牙利算法\quad MSE = 0.8705}
+ \ct{116}{71.3}{\sz{10.5}\bfseries\color{Warm}GA\quad MSE = 9.6557}
+ \ruleat{7}{75.1}{153}
+ \ct{80}{79.6}{\sz{10.5}\bfseries 同样用横铺重建复旦校徽，为什么 GA 和最优分配的误差相差这么大？}
+}
+% 第 19--22 行、第 13--16 列的目标及横铺基准。第二个亲本是排列示例。
+% 交叉后各牌位重新择优定向，三个排布的误差平方和分别为 6、342、120。
 \newcommand{\localgrid}[3]{%
- \begin{scope}[shift={(#1,33.4)}]
+ \begin{scope}[shift={(#1,34.1)}]
  \foreach[count=\n from 0] \l/\a/\b/\cc in {#2}{
-    \pgfmathsetmacro{\xx}{mod(\n,2)*16.7}
-    \pgfmathsetmacro{\yy}{floor(\n/2)*8.15}
+    \pgfmathsetmacro{\xx}{mod(\n,2)*13.6}
+    \pgfmathsetmacro{\yy}{floor(\n/2)*6.7}
     \foreach[count=\dx from 0] \val in {\a,\b}{
        \pgfmathtruncatemacro{\grey}{round(100*(9-\val)/9)}
-       \fill[black!\grey] (\xx+7.8*\dx,\yy) rectangle ++(7.8,7.35);
-       \ct{\xx+7.8*\dx+3.9}{\yy+3.68}{\sz{8.5}\bfseries\ifnum\val<5\color{white}\else\color{Ink}\fi\val}}
-    \draw[\cc,line width=.58pt] (\xx,\yy) rectangle ++(15.6,7.35);
+       \fill[black!\grey] (\xx+6.4*\dx,\yy) rectangle ++(6.4,6.12);
+       \ct{\xx+6.4*\dx+3.2}{\yy+3.06}{\sz{8.5}\bfseries\ifnum\val<5\color{white}\else\color{Ink}\fi\val}}
+    \draw[\cc,line width=.65pt] (\xx,\yy) rectangle ++(12.8,6.12);
     \ifnum#3=1
-     \ifodd\n\putat{\xx+16.6}{\yy+3.68}{\sz{8.5}\bfseries\color{\cc}\l}
-     \else\rt{\xx-1}{\yy+3.68}{\sz{8.5}\bfseries\color{\cc}\l}\fi
+     \ifodd\n\putat{\xx+13.5}{\yy+3.06}{\sz{8}\bfseries\color{\cc}\l}
+     \else\rt{\xx-.7}{\yy+3.06}{\sz{8}\bfseries\color{\cc}\l}\fi
     \fi}
  \end{scope}}
-\slide{whyga}{遗传算法的局限性分析\partno{1/2}}{
- \putat{7}{23}{\sz{10}截取校徽中的 $4\times4$ 格，用第 21 页的交叉规则重新排列这八张牌。}
- \ct{26}{29.2}{\sz{9.3}\bfseries 量化目标}
- \ct{78}{29.2}{\sz{9.3}\bfseries 父代一的排布}
- \ct{131}{29.2}{\sz{9.3}\bfseries 交叉后的排布}
- \localgrid{9.85}{X/1/1/Grid,X/1/0/Grid,X/1/2/Grid,X/3/3/Grid,X/6/8/Grid,X/9/8/Grid,X/2/4/Grid,X/5/4/Grid}{0}
- \localgrid{61.85}{A/1/1/Muted,B/1/0/Muted,C/1/2/Teal,D/3/3/Teal,E/4/8/Teal,F/8/8/Muted,G/2/5/Muted,H/5/4/Muted}{1}
- \localgrid{114.85}{H/4/5/Warm,A/1/1/Warm,C/1/2/Teal,D/3/3/Teal,E/4/8/Teal,G/5/2/Warm,B/0/1/Warm,F/8/8/Warm}{1}
- \nextarrow{101}{49}{108}
- \ct{26}{69.5}{\captext{数字表示每一格的点数}}
- \ct{78}{69.5}{\sz{9.5}\bfseries 局部 MSE = 0.375}
- \ct{131}{69.5}{\sz{9.5}\bfseries\color{Warm}局部 MSE = 7.500}
- \putat{7}{78.5}{\sz{9.5}交叉保留了 \emphc{C、D、E}，\textcolor{Warm}{\textbf{其余五张牌都换了位置}}。第三行的亮带因此断开。}
+\slide{whyga}{遗传算法的局限性分析\partno{2/3}}{
+ \putat{7}{22.8}{\sz{9.5}用校徽中的 $4\times4$ 格演示顺序交叉。子代保留\emphc{父代一的 C、D、E}，其余牌按\textcolor{Warm}{\textbf{父代二的顺序}}填入。}
+ \ct{24.5}{29.8}{\sz{9.5}\bfseries 量化目标}
+ \ct{61.5}{29.8}{\sz{9.5}\bfseries 父代一}
+ \ct{98.5}{29.8}{\sz{9.5}\bfseries 父代二}
+ \ct{135.5}{29.8}{\sz{9.5}\bfseries 交叉后的子代}
+ \localgrid{11.3}{X/1/1/Grid,X/1/0/Grid,X/1/2/Grid,X/3/3/Grid,X/6/8/Grid,X/9/8/Grid,X/2/4/Grid,X/5/4/Grid}{0}
+ \localgrid{48.3}{A/1/1/Muted,B/1/0/Muted,C/1/2/Teal,D/3/3/Teal,E/4/8/Teal,F/8/8/Muted,G/2/5/Muted,H/5/4/Muted}{1}
+ \localgrid{85.3}{H/4/5/Warm,E/8/4/Muted,A/1/1/Warm,G/2/5/Warm,C/1/2/Muted,B/1/0/Warm,F/8/8/Warm,D/3/3/Muted}{1}
+ \localgrid{122.3}{H/4/5/Warm,A/1/1/Warm,C/1/2/Teal,D/3/3/Teal,E/4/8/Teal,G/5/2/Warm,B/0/1/Warm,F/8/8/Warm}{1}
+ \ct{24.5}{65.2}{\captext{16 格的局部 MSE}}
+ \ct{61.5}{65.2}{\sz{10}\bfseries 0.375}
+ \ct{98.5}{65.2}{\sz{10}\bfseries 21.375}
+ \ct{135.5}{65.2}{\sz{10}\bfseries 7.500}
+ \ruleat{7}{69.5}{153}
+ \putat{7}{74.2}{\sz{9.5}第三行右端的目标是 $(9,8)$。父代一的 F 牌 $(8,8)$ 换成了 G 牌 $(5,2)$，亮带在这里断开。}
+ \putat{7}{80}{\sz{9.5}\emphc{子代比父代二更接近目标，但第三行最右两格的误差平方和从父代一的 1 升到了 52。}}
 }
 % 按每行 22 个横向牌位、40 行显示一次移动和一次个体评价涉及的范围。
 \newcommand{\evalmap}[2]{%
@@ -508,10 +626,10 @@
  \foreach \x in {1,...,21}{\draw[white,line width=.12pt] (\x,0)--(\x,40);}
  \foreach \y in {1,...,39}{\draw[white,line width=.12pt] (0,\y)--(22,\y);}
  \end{scope}}
-\slide{gacost}{遗传算法的局限性分析\partno{2/2}}{
+\slide{gacost}{遗传算法的局限性分析\partno{3/3}}{
  \putat{7}{23}{\subh{一次评价要计算多少个牌位？}}
- \ct{22}{29}{\captext{交换两张牌}}
- \ct{57}{29}{\captext{评价一个子代}}
+ \ct{22}{29}{\captext{SA 交换两张牌}}
+ \ct{57}{29}{\captext{GA 评价一个子代}}
  \evalmap{8.25}{Grid}\evalmap{43.25}{Teal}
  \foreach \xx/\yy in {15.75/38.75,28.25/50.625}{
   \fill[Warm] (\xx,\yy) rectangle ++(1.25,.625);
@@ -519,15 +637,15 @@
  \ct{22}{62}{\sz{9}\bfseries 2 个，$O(1)$}
  \ct{57}{62}{\sz{9}\bfseries 880 个，$O(M)$}
  \ct{39.5}{69}{\captext{$M=880$ 为全图牌位数}}
- \putat{80}{24}{\subh{优秀个体如何传到下一代？}}
- \txt{80}{30}{73}{\sm{每代保留前 10\%。抽取亲本时，100 个个体的入选概率都为 $1/100$，优秀个体没有额外优势。}}
- \putat{80}{48}{\subh{固定横铺限制了搜索范围}}
- \txt{80}{54}{73}{\sm{染色体只记录排列，无法调整格子的配对关系。校徽在横铺下最低可达 \emphc{0.8705}，本次 GA 得到 \textbf{9.6557}。}}
- \ruleat{7}{73.5}{153}
- \conclusion{在相同的横铺结构下，GA 与最优分配仍有较大差距。}
+ \putat{80}{23}{\subh{优秀个体如何传到下一代？}}
+ \putat{80}{31}{\sz{9.5}\emphc{精英保留}}
+ \txt{80}{35.1}{73}{\sz{9.5}误差最低的 10 个排列原样进入下一代，确保每代的最低误差不会上升。}
+ \putat{80}{49.8}{\sz{9.5}\emphc{亲本选择}}
+ \txt{80}{54.1}{73}{\sz{9.5}当前实现每次从 100 个个体中等概率抽取亲本。第 1 名和第 100 名的入选概率都是 1\%。}
+ \ruleat{7}{73}{153}
+ \conclusion{当前的选择规则能保留优秀排列，却没有提高它们被选为亲本的概率。}
 }
-
-% 28--31   混合优化
+% 30--33   混合优化
 \slide{motivation}{混合优化算法的设计动机}{
  \putat{7}{22.3}{\sz{10}用两张相同的 \emphc{$(2,5)$} 拼出下面的目标。横铺和竖铺各自能做到多好？}
  \foreach \x/\t in {27/目标点数,80/固定横铺,133/改成竖铺}{\ct{\x}{29.1}{\sz{9.5}\bfseries\t}}
@@ -551,41 +669,49 @@
  \ct{145}{68.2}{\sz{10.5}$\displaystyle\min_{\mathcal T}F(\mathcal T)$}
  \conclusion{能否让启发式算法寻找更好的密铺，再用匈牙利算法为它精确配牌？}
 }
-% 2 x 4 教学示例。A、B=(2,6)，C、D=(2,5)。目标上排 2 2 2 6，下排 5 5 2 6。
-% 三种布局的平方误差和依次为 28、4、0。字母始终代表同一张牌。
-\newcommand{\fourtiles}[5]{%
- \begin{scope}[shift={(94,#1)}]
- \foreach \xx/\yy/\ww/\hh/\id in {#2,#3,#4,#5}{
-   \def\accent{Blue}\def\shade{Blue!10}
-   \def\letterC{C}\def\letterD{D}
-   \ifx\id\letterC\def\accent{Warm}\def\shade{Amber!15}\fi
-   \ifx\id\letterD\def\accent{Warm}\def\shade{Amber!15}\fi
-   \filldraw[draw=\accent,fill=\shade,line width=.5pt,rounded corners=.5mm] (\xx,\yy) rectangle ++(\ww,\hh);
-   \ct{\xx+.5*\ww}{\yy+.5*\hh}{\sz{8.5}\bfseries\color{\accent}\id}}
- \end{scope}}
+% Hybrid-TS，初始种子 42，搜索种子 99。两次精确重匹配后显示相同的面部区域。
+% 以 1 起算，取第 11--21 行、第 4--25 列。原始渲染图每格 28 像素、72 dpi。
+\newcommand{\hybridface}[2]{%
+ \ct{99}{#1}{\includegraphics[trim=84 532 532 280,clip,width=28mm]{figures/hybrid-ts-#2.png}}}
 \slide{hybrid}{启发式搜索与精确分配的融合}{
- \putat{7}{22.5}{\sz{10.5}\bfseries 混合模拟退火（Hybrid-SA）与混合禁忌搜索（Hybrid-TS）}
- \ruleat{7}{26.4}{153}
- \putat{7}{31.4}{\sz{10}\bfseries 初始全横铺}
- \putat{7}{36.6}{\sm{随机分配骨牌和朝向，记录初始误差。}}
- \draw[Teal,line width=.65pt,-{Stealth[length=1.7mm]}] (12,39.6)--(12,44.4);
- \putat{7}{48.1}{\sz{10}\bfseries 外层搜索\quad\emphc{SA 或 TS}}
- \txt{7}{51.3}{68}{\sm{优先尝试局部重铺，也可交换或翻转。根据局部误差变化决定下一步。}}
- \draw[Teal,line width=.65pt,-{Stealth[length=1.7mm]}] (12,61.1)--(12,65.6);
- \putat{7}{69.5}{\sz{10}\bfseries 定期重匹配\quad\emphc{匈牙利算法}}
- \txt{7}{72.8}{69}{\sm{固定当前密铺，为全部 880 个牌位重新分配骨牌和朝向，保留历史最优解。}}
- \draw[Teal,line width=.75pt,-{Stealth[length=2mm]}] (71,69.4)--(82.5,69.4)--(82.5,48.1)--(64,48.1);
- \ct{82.5}{58.7}{\rotatebox{90}{\colorbox{white}{\sz{7.5}\color{Teal}继续搜索}}}
- \fourtiles{28.4}{0/0/13.5/6.5/A}{0/7/13.5/6.5/B}{14/0/13.5/6.5/C}{14/7/13.5/6.5/D}
- \fourtiles{47.4}{0/0/6.5/13.5/A}{7/0/6.5/13.5/B}{14/0/13.5/6.5/C}{14/7/13.5/6.5/D}
- \fourtiles{66.4}{0/0/6.5/13.5/C}{7/0/6.5/13.5/D}{14/0/13.5/6.5/A}{14/7/13.5/6.5/B}
- \foreach \yy in {42.7,61.7}{\draw[Teal,line width=.6pt,-{Stealth[length=1.5mm]}] (108,\yy)--++(0,3.8);}
- \putat{125}{32.7}{\sz{9}\bfseries 四张牌示例}
- \putat{125}{38.1}{\captext{A、B、C、D}}
- \putat{125}{51.8}{\sz{9}\bfseries 改变密铺}
- \putat{125}{57.1}{\captext{左侧改为竖铺}}
- \putat{125}{70.8}{\sz{9}\bfseries 保持密铺}
- \putat{125}{76.1}{\captext{四张牌重新分配}}
+ \putat{7}{22}{\sz{10}\bfseries 混合模拟退火（Hybrid-SA）与混合禁忌搜索（Hybrid-TS）}
+ \rt{153}{22}{\sz{8.5}\color{Teal}\bfseries 皮卡丘面部局部示例}
+ \ruleat{7}{25.5}{153}
+ \txt{7}{28.2}{64}{\sz{9.5}\textbf{初始化}\quad 从全横铺开始，随机分配 880 张骨牌和朝向，记录初始误差。}
+ \draw[Teal,line width=.75pt,-{Stealth[length=1.8mm]}] (12,38.1)--(12,42.1);
+ \txt{7}{43.6}{65}{\sz{9.5}\textbf{外层搜索}\quad SA 或 TS 连续尝试局部调整，优先尝试重铺。TS \emphc{每 3 万步}重匹配一次，SA 从第 90 万步起\emphc{每 15 万步}重匹配一次。}
+ \draw[Teal,line width=.75pt,-{Stealth[length=1.8mm]}] (12,59.1)--(12,63.1);
+ \txt{7}{64.6}{65}{\sz{9.5}\textbf{定期重匹配}\quad 固定当前密铺 $\mathcal T$，用匈牙利算法为全部 880 个牌位重选骨牌和朝向。}
+ \ct{39}{78.6}{\sz{11}\color{Teal}$\displaystyle\min_{\pi,o} f(\mathcal T,\pi,o)$}
+ \draw[Teal,line width=.7pt,-{Stealth[length=1.9mm]}] (56,78.1)--(76,78.1)--(76,45.5)--(72,45.5);
+ \ct{76}{61.8}{\rotatebox{90}{\colorbox{white}{\sz{8}\color{Teal}继续搜索}}}
+ \draw[Grid,line width=.45pt] (80.5,27.6)--(80.5,81.6);
+ % 第一次重匹配，同一区域的两幅排布图均标全图误差。
+ \hybridface{34.1}{30000}
+ \putat{117}{31.5}{\captext{第一次重匹配后}}
+ \putat{117}{36.7}{\sm{\emphc{全图 MSE 1.1295}}}
+ \draw[Teal,line width=.65pt,-{Stealth[length=1.55mm]}] (99,41.8)--(99,45.7);
+ \putat{105}{43.7}{\sz{8}\color{Teal}\bfseries 再搜索 3 万步，按以下概率采样}
+ % 第 36,666 步重铺，第 37,237 步交换，第 59,281 步翻转。边框随骨牌移动。
+ \draw[Teal,line width=.65pt,rounded corners=.8mm] (82.7,46.3) rectangle (154.7,62);
+ \foreach \xx in {106.7,130.7}{
+   \draw[gray!68,line width=.55pt,dash pattern=on 1.25mm off .7mm] (\xx,47.3)--(\xx,61);}
+ \movetile{84.6}{48}{3.6}{4}{3}{Teal}\movetile{84.6}{52.3}{3.6}{2}{6}{Amber}
+ \nextarrow{92.6}{51.95}{96.1}
+ \movevertical{97}{48.35}{3.6}{3}{4}{Teal}\movevertical{101.25}{48.35}{3.6}{2}{6}{Amber}
+ \movetile{108.9}{48}{3.6}{3}{2}{Teal}\movetile{108.9}{52.3}{3.6}{2}{1}{Amber}
+ \nextarrow{117}{51.95}{120.4}
+ \movetile{121.3}{48}{3.6}{2}{1}{Amber}\movetile{121.3}{52.3}{3.6}{3}{2}{Teal}
+ \movetile{132.9}{50.15}{3.6}{1}{5}{Teal}\nextarrow{141}{51.95}{144.4}
+ \movetile{145.3}{50.15}{3.6}{5}{1}{Teal}
+ \ct{94.7}{59.2}{\sz{8.5}\bfseries Re-tile \emphc{60\%}}
+ \ct{118.7}{59.2}{\sz{8.5}\bfseries Swap \emphc{25\%}}
+ \ct{142.7}{59.2}{\sz{8.5}\bfseries Flip \emphc{15\%}}
+ \draw[Teal,line width=.65pt,-{Stealth[length=1.55mm]}] (99,62.6)--(99,66.6);
+ \putat{105}{64.6}{\sz{8}\color{Teal}\bfseries 固定密铺，调用一次匈牙利算法}
+ \hybridface{74.8}{60000}
+ \putat{117}{72.2}{\captext{第二次重匹配后}}
+ \putat{117}{77.4}{\sm{\emphc{全图 MSE 1.1136}}}
 }
 \slide{v3curve}{混合优化算法的收敛过程}{
  \foreach \x/\name/\clr in {8/固定横铺/Coral,37/纯模拟退火/Blue,69/Hybrid-SA/Teal,99/Hybrid-TS/Amber}{
@@ -625,7 +751,7 @@
  \putat{7}{71.5}{\sz{10}\emphc{与纯模拟退火相比，Hybrid-TS 在校徽和皮卡丘上分别降低了 3.41\% 和 2.85\% 的误差。}}
  \putat{7}{79}{\sm{爱因斯坦上纯模拟退火表现最好。拼皮卡丘时，纯模拟退火总耗时 29.65 秒，Hybrid-TS 用了 46.34 秒。}}
 }
-% 32--36   彩色与采购
+% 34--38   彩色与采购
 \renewcommand{\piprad}{.15}
 \renewcommand{\pipdx}{.25}
 \renewcommand{\pipdy}{.30}
@@ -679,7 +805,7 @@
 }
 
 
-% 37--41   彩色实验。正式结果取自同一轮 30 组实验，第 38 页另做等库存对照。
+% 39--43   彩色实验。正式结果取自同一轮 30 组实验，第 40 页另做等库存对照。
 \slide{color-table}{彩色多米诺的实验设置与结果}{
  \putat{7}{24}{五种方法各测试六个采购权重，共 30 组实验。}
  \putat{7}{32}{\captext{表中为综合损失 $J$，粗体表示同一权重下的最低值。固定横铺法对每个候选采购组合做精确分配。}}
@@ -761,7 +887,7 @@
   \ct{\x}{68.8}{\sz{10}\emphc{使用 \red\ 张红牌}}
   \ct{\x}{76.6}{\sz{9}\color{Muted}红色区域误差 \m}}
 }
-% 42--46   总结、两项后续研究和致谢
+% 44--48   总结、两项后续研究和致谢
 \startchapter{5}{总结与未来展望}
 \slide{first5}{研究总结}{
  \foreach \x/\lab in {29.5/灰度重建,80/混合优化,130.5/彩色多米诺艺术}{
@@ -802,8 +928,8 @@
  \ct{80}{71.4}{\sz{9}$E_p$ 表示局部明暗变化，$S_p$ 表示视觉显著性。$\alpha$ 和 $\beta$ 分别调节两者对权重的影响。}
  \conclusion{在骨牌数量有限的情况下，优先还原最能帮助我们辨认人物的细节。}
 }
-% 上方为选色示例。五个中心来自 40 x 44 目标，以 RGB 距离匹配第 34 页的四种底色。
-% 下方是将第 39 页的三个独立实验结果代入预算限制，未对新模型求解。
+% 上方为选色示例。五个中心来自 40 x 44 目标，以 RGB 距离匹配第 36 页的四种底色。
+% 下方是将第 41 页的三个独立实验结果代入预算限制，未对新模型求解。
 \slide{budget}{展望：自适应颜色选择与预算约束下的采购优化}{
  \putat{7}{21.8}{\sz{10}\emphc{示例演示}\quad 如果最多买 \textbf{20 套}，该选哪些底色、各买几套，才能让拼图更像原图？}
  \imageat{21}{33.1}{19.5}{16.5}{Pikachu.png}
@@ -822,7 +948,7 @@
  \putat{7}{51.8}{\sz{9.5}\bfseries 预算约束下的优化模型}
  \putat{7}{59.5}{\sz{11}$\displaystyle\min_{\mathcal T,\pi,o,\mathbf C,\mathbf k} L_{\rm RGB}$}
  \putat{7}{69.1}{\sz{10}$\displaystyle\sum_c k_c\le B,\quad n_{c,t}\le k_c,\quad k_c\in\mathbb Z_{\ge 0}$}
- \putat{81}{51.8}{\sz{9.5}\bfseries 第 39 页的三组采购方案}
+ \putat{81}{51.8}{\sz{9.5}\bfseries 第 41 页的三组采购方案}
  \rt{96}{57}{\sz{8}\color{Muted}采购套数}
  \rt{122}{57}{\sz{8}\color{Muted}RGB MSE}
  \ct{141}{57}{\sz{8}\color{Muted}满足预算}
